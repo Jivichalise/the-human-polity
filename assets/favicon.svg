@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<rect width="100" height="100" rx="4" fill="#172D3D"/>
-<text x="50" y="63" text-anchor="middle" font-family="Georgia,serif" font-size="37" fill="#F3EFE5" letter-spacing="-3">THP</text>
-<path d="M13 43 Q50 17 87 43" fill="none" stroke="#B49A70" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 190" role="img" aria-labelledby="title">
+<title id="title">The Human Polity</title>
+<g fill="#172D3D">
+  <text x="12" y="64" font-family="Georgia, 'Times New Roman', serif" font-size="39" letter-spacing="12">THE</text>
+  <text x="8" y="145" font-family="Georgia, 'Times New Roman', serif" font-size="104" letter-spacing="-2">HUMAN POLITY</text>
+</g>
+<rect x="10" y="164" width="205" height="4" fill="#B49A70"/>
+<text x="238" y="176" fill="#172D3D" font-family="Arial, Helvetica, sans-serif" font-size="19" letter-spacing="6">INDEPENDENT RESEARCH &amp; ANALYSIS</text>
 </svg>
