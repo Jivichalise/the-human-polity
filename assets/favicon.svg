@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<rect width="100" height="100" rx="4" fill="#172D3D"/>
+<text x="50" y="63" text-anchor="middle" font-family="Georgia,serif" font-size="37" fill="#F3EFE5" letter-spacing="-3">THP</text>
+<path d="M13 43 Q50 17 87 43" fill="none" stroke="#B49A70" stroke-width="2.5"/>
+</svg>
