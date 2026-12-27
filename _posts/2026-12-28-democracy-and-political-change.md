@@ -6,6 +6,10 @@ date: 2026-12-27
 categories: [democracy, politics]
 section: analysis
 excerpt: "An examination of how democratic institutions respond to political, social and technological change."
+hero_image: /assets/images/1.jpg
+hero_alt: "Photograph illustrating democracy"
+hero_caption: "A visual reflection on democratic institutions and public life."
+hero_credit: "The Human Polity"
 ---
 
 ## Introduction
