@@ -17,7 +17,11 @@ layout: default
     {% endif %}
 
     <div class="thp-article-meta">
-      <span>By {{ page.author | default: "The Human Polity" }}</span>
+<span>By
+  <a class="thp-author-link" href="{{ '/authors/the-human-polity/' | relative_url }}">
+    {{ page.author | default: "The Human Polity" }}
+  </a>
+</span>      
       <span class="meta-divider">·</span>
       <time datetime="{{ page.date | date_to_xmlschema }}">
         {{ page.date | date: "%d %B %Y" }}
