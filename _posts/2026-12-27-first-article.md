@@ -3,7 +3,8 @@ layout: post
 title: "The Changing Nature of Democracy"
 author: "The Human Polity"
 date: 2026-12-27
-categories: [democracy, politics]
+categories: [democracy, politics] 
+type: "Commentary"
 excerpt: "An introduction to examining democracy, institutions and political change."
 ---
 
