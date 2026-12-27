@@ -19,7 +19,11 @@ layout: default
   <div class="thp-category-list">
 
     {% assign category_posts = site.categories[page.category] %}
-
+{% if category_posts.size == 0 %}
+  <p class="thp-category-empty">
+    Research and analysis in this field will appear here as publications are developed.
+  </p>
+{% endif %}
     {% for post in category_posts %}
     <article class="thp-category-item">
 
