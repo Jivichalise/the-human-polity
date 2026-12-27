@@ -5,8 +5,12 @@ layout: default
 
   <header class="thp-article-header">
     <div class="thp-article-label">
-      {{ page.category | default: "RESEARCH & ANALYSIS" }}
-    </div>
+  {{ page.type | default: "ARTICLE" | upcase }}
+  {% if page.categories.size > 0 %}
+    <span class="thp-label-divider"> · </span>
+    {{ page.categories | join: " · " | replace: "-", " " | upcase }}
+  {% endif %}
+</div>
 
     <h1 class="thp-article-title">{{ page.title }}</h1>
 
