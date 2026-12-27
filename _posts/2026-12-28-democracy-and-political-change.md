@@ -11,7 +11,7 @@ hero_alt: "Photograph illustrating democracy"
 hero_caption: "A visual reflection on democratic institutions and public life."
 hero_credit: "The Human Polity"
 references:
-   - "Dahl, R. A. (1998). *On democracy*. Yale University Press."
+  - "Dahl, R. A. (1998). *On democracy*. Yale University Press."
   - "Schumpeter, J. A. (1942). *Capitalism, socialism and democracy*. Harper & Brothers."
 ---
 
