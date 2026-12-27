@@ -21,7 +21,7 @@ Democracy is not a static political arrangement. It evolves in response to chang
 
 Democracy is more than an electoral process. It is also a system of institutions, accountability, participation and public reasoning (Dahl, 1998).
 
-[^1]: Robert A. Dahl, *On Democracy* (Yale University Press, 1998).
+
 
 
 ## Democratic Institutions and Change
