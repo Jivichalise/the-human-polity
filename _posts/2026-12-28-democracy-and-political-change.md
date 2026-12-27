@@ -18,7 +18,16 @@ Democracy is not a static political arrangement. It evolves in response to chang
 
 ## Democratic Institutions and Change
 
-Democratic institutions provide the framework through which political power is exercised, regulated and held accountable. Their ability to adapt to changing circumstances is essential to democratic stability.
+Democratic institutions provide the framework through which political power is exercised, regulated and held accountable. Their ability to adapt to changing circumstances is essential to democratic stability. 
+
+<figure>
+  <img src="{{ '/assets/images/1.jpg' | relative_url }}" alt="Democratic institutions and public life">
+  <figcaption>
+    Democratic institutions and public life.
+    <span> — Photograph: The Human Polity</span>
+  </figcaption>
+</figure>
+
 
 ## The Challenges Ahead
 
