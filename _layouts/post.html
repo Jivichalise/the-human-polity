@@ -55,7 +55,7 @@ layout: default
     <h2>References</h2>
     <ol>
       {% for reference in page.references %}
-      <li>{{ reference }}</li>
+      <li>{{ reference | markdownify }}</li>
       {% endfor %}
     </ol>
   </section>
