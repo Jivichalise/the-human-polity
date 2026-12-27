@@ -1,4 +1,3 @@
-
 ---
 layout: post
 title: "The Changing Nature of Democracy"
