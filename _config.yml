@@ -1,0 +1,10 @@
+
+title: "The Human Polity"
+description: "Independent research and analysis on politics, governance, society and international affairs."
+url: "https://jivichalise.github.io"
+baseurl: "/the-human-polity"
+
+markdown: kramdown
+permalink: /:categories/:year/:month/:day/:title/
+
+timezone: Asia/Kathmandu
