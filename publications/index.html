@@ -1,0 +1,116 @@
+
+---
+layout: default
+title: Publications
+permalink: /publications/
+---
+
+<section class="thp-publications">
+  <div class="thp-pub-eyebrow">THE HUMAN POLITY</div>
+  <h1>Publications</h1>
+  <p class="thp-pub-intro">
+    Research, working papers, policy briefs and ideas examining
+    politics, governance, society and international affairs.
+  </p>
+
+  <div class="thp-pub-line"></div>
+
+  <h2>Latest publications</h2>
+
+  {% assign posts = site.posts %}
+
+  {% if posts.size > 0 %}
+    {% for post in posts %}
+      <article class="thp-publication-item">
+        <div class="thp-publication-date">
+          {{ post.date | date: "%d %B %Y" }}
+        </div>
+        <h3>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </h3>
+        {% if post.excerpt %}
+          <p>{{ post.excerpt | strip_html }}</p>
+        {% endif %}
+        <div class="thp-publication-author">
+          By {{ post.author | default: "The Human Polity" }}
+        </div>
+        <a class="thp-read-link" href="{{ post.url | relative_url }}">
+          Read publication →
+        </a>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p>Our publications will appear here soon.</p>
+  {% endif %}
+</section>
+
+<style>
+.thp-publications {
+  max-width: 850px;
+  margin: 0 auto;
+}
+.thp-pub-eyebrow {
+  color: #a08760;
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+.thp-publications h1 {
+  color: #172d3d;
+  font-size: 52px;
+  font-weight: normal;
+  margin: 18px 0;
+}
+.thp-pub-intro {
+  color: #687c83;
+  font-size: 19px;
+  line-height: 1.7;
+  max-width: 650px;
+}
+.thp-pub-line {
+  width: 65px;
+  height: 2px;
+  background: #b49a70;
+  margin: 35px 0 50px;
+}
+.thp-publications h2 {
+  color: #172d3d;
+  font-size: 26px;
+  font-weight: normal;
+  margin-bottom: 30px;
+}
+.thp-publication-item {
+  border-top: 1px solid #d8d1c3;
+  padding: 28px 0;
+}
+.thp-publication-date,
+.thp-publication-author {
+  color: #687c83;
+  font: 12px Arial, sans-serif;
+  letter-spacing: .5px;
+}
+.thp-publication-item h3 {
+  font-size: 28px;
+  line-height: 1.3;
+  font-weight: normal;
+  margin: 12px 0;
+}
+.thp-publication-item h3 a {
+  color: #172d3d;
+  text-decoration: none;
+}
+.thp-publication-item h3 a:hover {
+  color: #9a8058;
+}
+.thp-publication-item p {
+  color: #687c83;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.thp-read-link {
+  display: inline-block;
+  color: #92764e;
+  font: 13px Arial, sans-serif;
+  text-decoration: none;
+  margin-top: 14px;
+}
+</style>
