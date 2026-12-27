@@ -3,7 +3,8 @@ layout: post
 title: "Democracy and Political Change in the 21st Century"
 author: "The Human Polity"
 date: 2026-12-27
-categories: [democracy, politics]
+categories: [democracy, politics] 
+type: "Article"
 section: analysis
 excerpt: "An examination of how democratic institutions respond to political, social and technological change."
 hero_image: /assets/images/1.jpg
