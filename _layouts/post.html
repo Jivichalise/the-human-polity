@@ -25,6 +25,8 @@
       <span>{{ page.reading_time }} min read</span>
       {% endif %}
     </div>
+
+    <div class="thp-article-rule"></div>
   </header>
 
   {% if page.hero_image %}
@@ -41,12 +43,8 @@
   </figure>
   {% endif %}
 
-  <div class="thp-article-layout">
-
-    <div class="thp-article-body">
-      {{ content }}
-    </div>
-
+  <div class="thp-article-body">
+    {{ content }}
   </div>
 
   <footer class="thp-article-end">
@@ -60,83 +58,92 @@
 
 <style>
 .thp-article {
-  color: #172d3d;
   max-width: 1100px;
   margin: 0 auto;
+  color: #172D3D;
 }
 
 .thp-article-header {
   max-width: 850px;
-  margin: 0 auto 45px;
-  text-align: center;
+  margin: 0 auto 35px;
+  text-align: left;
 }
 
 .thp-article-label {
-  color: #9a8058;
+  display: inline-block;
+  color: #9A8058;
   font: 600 11px 'DM Sans', sans-serif;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  margin-bottom: 26px;
+  margin-bottom: 22px;
 }
 
 .thp-article-title {
-  font-family: 'Libre Baskerville', Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(34px, 5.5vw, 58px);
-  line-height: 1.22;
-  letter-spacing: -1.5px;
-  margin: 0 0 25px;
+  color: #172D3D;
+  font-family: Georgia, 'Libre Baskerville', serif;
+  font-weight: normal;
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 0 0 22px;
 }
 
 .thp-article-excerpt {
-  max-width: 720px;
-  margin: 0 auto;
-  color: #687c83;
-  font-family: 'Libre Baskerville', Georgia, serif;
+  max-width: 760px;
+  color: #687C83;
+  font-family: Georgia, 'Libre Baskerville', serif;
   font-size: 19px;
   line-height: 1.7;
+  margin: 0 0 25px;
 }
 
 .thp-article-meta {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 30px;
-  color: #687c83;
+  color: #687C83;
   font: 12px 'DM Sans', sans-serif;
-  letter-spacing: .4px;
+  letter-spacing: .3px;
+  margin-top: 24px;
 }
 
 .meta-divider {
-  color: #b49a70;
+  color: #B49A70;
+}
+
+.thp-article-rule {
+  width: 70px;
+  height: 2px;
+  background: #B49A70;
+  margin-top: 30px;
 }
 
 .thp-hero-image {
-  margin: 0 0 55px;
+  max-width: 1100px;
+  margin: 0 auto 45px;
 }
 
 .thp-hero-image img {
   display: block;
   width: 100%;
-  max-height: 620px;
+  max-height: 600px;
   object-fit: cover;
 }
 
 .thp-hero-image figcaption,
 .thp-article-body figcaption {
-  color: #687c83;
+  color: #687C83;
   font: 12px/1.6 'DM Sans', sans-serif;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .thp-article-body {
   max-width: 740px;
   margin: 0 auto;
-  color: #293c47;
-  font-family: 'Libre Baskerville', Georgia, serif;
+  color: #293C47;
+  font-family: Georgia, 'Libre Baskerville', serif;
   font-size: 17px;
-  line-height: 1.95;
+  line-height: 1.9;
 }
 
 .thp-article-body p {
@@ -144,15 +151,20 @@
 }
 
 .thp-article-body h2 {
-  color: #172d3d;
-  font: 400 29px/1.4 'Libre Baskerville', Georgia, serif;
-  margin: 55px 0 22px;
+  color: #172D3D;
+  font-family: Georgia, 'Libre Baskerville', serif;
+  font-weight: normal;
+  font-size: 29px;
+  line-height: 1.4;
+  margin: 52px 0 20px;
 }
 
 .thp-article-body h3 {
-  color: #172d3d;
-  font: 400 22px/1.4 'Libre Baskerville', Georgia, serif;
-  margin: 40px 0 18px;
+  color: #172D3D;
+  font-family: Georgia, 'Libre Baskerville', serif;
+  font-weight: normal;
+  font-size: 22px;
+  margin: 38px 0 16px;
 }
 
 .thp-article-body img {
@@ -162,65 +174,74 @@
 }
 
 .thp-article-body figure {
-  margin: 40px 0;
+  margin: 38px 0;
 }
 
 .thp-article-body blockquote {
-  border-left: 3px solid #b49a70;
-  margin: 45px -25px;
-  padding: 10px 30px;
-  color: #687c83;
-  font: italic 21px/1.7 'Libre Baskerville', Georgia, serif;
+  border-left: 3px solid #B49A70;
+  margin: 42px 0;
+  padding: 8px 25px;
+  color: #687C83;
+  font-family: Georgia, 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.7;
 }
 
 .thp-article-body a {
-  color: #8c7047;
+  color: #8C7047;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
 .thp-article-body hr {
   border: 0;
-  border-top: 1px solid #d8d0c0;
-  margin: 45px 0;
+  border-top: 1px solid #D8D0C0;
+  margin: 40px 0;
 }
 
 .thp-article-end {
   max-width: 740px;
-  margin: 75px auto 0;
+  margin: 70px auto 0;
+  padding-top: 25px;
+  border-top: 1px solid #D8D0C0;
   text-align: center;
-  color: #687c83;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 12px;
+  color: #687C83;
+  font: 12px 'DM Sans', sans-serif;
 }
 
 .article-end-rule {
-  width: 65px;
+  width: 35px;
   height: 2px;
-  background: #b49a70;
-  margin: 0 auto 28px;
+  background: #B49A70;
+  margin: 0 auto 22px;
 }
 
 .article-end-brand {
-  color: #172d3d;
-  letter-spacing: 2px;
+  color: #172D3D;
   font-weight: 700;
+  letter-spacing: 2px;
 }
 
 .thp-article-end a {
   display: inline-block;
   margin-top: 15px;
-  color: #172d3d;
+  color: #172D3D;
   text-decoration: none;
 }
 
 @media(max-width: 700px) {
   .thp-article-header {
-    margin-bottom: 35px;
+    margin-bottom: 30px;
   }
 
   .thp-article-title {
-    letter-spacing: -.7px;
+    font-size: 35px;
+    letter-spacing: -.5px;
+  }
+
+  .thp-article-excerpt {
+    font-size: 17px;
   }
 
   .thp-article-body {
@@ -229,13 +250,11 @@
   }
 
   .thp-article-body blockquote {
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 20px;
+    padding-left: 18px;
   }
 
   .thp-hero-image {
-    margin-bottom: 35px;
+    margin-bottom: 30px;
   }
 }
 </style>
