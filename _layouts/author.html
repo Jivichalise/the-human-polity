@@ -23,16 +23,7 @@ layout: author
 </section>
 {% endif %}
 
-  {% if page.research_interests %}
-  <section class="thp-author-section">
-    <h2>Research Interests</h2>
-    <ul>
-      {% for interest in page.research_interests %}
-      <li>{{ interest }}</li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
+  
 
   {% if page.website or page.orcid or page.scholar %}
   <section class="thp-author-section thp-author-links">
