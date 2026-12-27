@@ -14,7 +14,12 @@ hero_credit: "The Human Polity"
 
 ## Introduction
 
-Democracy is not a static political arrangement. It evolves in response to changing social conditions, political demands, economic pressures and technological developments.
+Democracy is not a static political arrangement. It evolves in response to changing social conditions, political demands, economic pressures and technological developments. 
+
+Democracy is more than an electoral process. It is also a system of institutions, accountability, participation and public reasoning.[^1]
+
+[^1]: Robert A. Dahl, *On Democracy* (Yale University Press, 1998).
+
 
 ## Democratic Institutions and Change
 
