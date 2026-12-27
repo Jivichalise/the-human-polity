@@ -45,11 +45,24 @@ layout: default
   </figure>
   {% endif %}
 
+  
   <div class="thp-article-body">
     {{ content }}
   </div>
 
+  {% if page.references %}
+  <section class="thp-references">
+    <h2>References</h2>
+    <ol>
+      {% for reference in page.references %}
+      <li>{{ reference }}</li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
   <footer class="thp-article-end">
+
     <div class="article-end-rule"></div>
     <span class="article-end-brand">THE HUMAN POLITY</span>
     <p>Independent Research &amp; Analysis</p>
@@ -248,6 +261,42 @@ layout: default
   color: #9A8058;
 }
 
+
+/* References and bibliography */
+
+.thp-references {
+  max-width: 740px;
+  margin: 65px auto 0;
+  padding: 30px 0;
+  border-top: 1px solid #D8D0C0;
+  border-bottom: 1px solid #D8D0C0;
+  color: #293C47;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.thp-references h2 {
+  color: #172D3D;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: normal;
+  margin: 0 0 22px;
+}
+
+.thp-references ol {
+  padding-left: 24px;
+}
+
+.thp-references li {
+  padding-left: 8px;
+  margin-bottom: 14px;
+}
+
+.thp-references a {
+  color: #8C7047;
+  overflow-wrap: anywhere;
+}
 
 .thp-article-end {
   max-width: 740px;
