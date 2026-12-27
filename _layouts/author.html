@@ -18,11 +18,10 @@ layout: author
   </header>
 
   {% if page.bio %}
-  <section class="thp-author-section">
-    <h2>Biography</h2>
-    {{ page.bio | markdownify }}
-  </section>
-  {% endif %}
+<section class="thp-author-section">
+  {{ page.bio | markdownify }}
+</section>
+{% endif %}
 
   {% if page.research_interests %}
   <section class="thp-author-section">
