@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | escape }}">
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+  <style>
+    .thp-publication {
+      background: #f3efe5;
+      color: #172d3d;
+      min-height: 100vh;
+      font-family: Georgia, serif;
+    }
+    .thp-pub-header {
+      padding: 24px 7%;
+      border-bottom: 1px solid #b49a70;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .thp-pub-brand {
+      color: #172d3d;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .thp-pub-nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .thp-pub-nav a {
+      color: #172d3d;
+      text-decoration: none;
+      font: 12px Arial, sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .thp-pub-nav a:hover {
+      color: #b49a70;
+    }
+    .thp-pub-main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 65px 24px;
+      min-height: 60vh;
+    }
+    .thp-pub-footer {
+      padding: 30px 7%;
+      background: #172d3d;
+      color: #f3efe5;
+      text-align: center;
+      font: 12px Arial, sans-serif;
+      letter-spacing: 1px;
+    }
+    @media(max-width:600px) {
+      .thp-pub-header { align-items: flex-start; }
+      .thp-pub-nav { gap: 12px; }
+      .thp-pub-main { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body class="thp-publication">
+  <header class="thp-pub-header">
+    <a class="thp-pub-brand" href="{{ '/' | relative_url }}">
+      THE HUMAN POLITY
+    </a>
+    <nav class="thp-pub-nav">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="{{ '/publications/' | relative_url }}">Publications</a>
+      <a href="{{ '/analysis/' | relative_url }}">Analysis</a>
+      <a href="{{ '/#about' | relative_url }}">About</a>
+    </nav>
+  </header>
+
+  <main class="thp-pub-main">
+    {{ content }}
+  </main>
+
+  <footer class="thp-pub-footer">
+    THE HUMAN POLITY · INDEPENDENT RESEARCH & ANALYSIS
+  </footer>
+</body>
+</html>
