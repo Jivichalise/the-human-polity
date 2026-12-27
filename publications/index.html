@@ -223,7 +223,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
         article.style.display = show ? "" : "none";
       });
-    });
+    }); 
+  }); 
+  searchInput.addEventListener("input", function () {
+  const query = this.value.toLowerCase().trim();
+
+  articles.forEach(article => {
+    const text = article.textContent.toLowerCase();
+    const matchesSearch = text.includes(query);
+    const selectedFilter = document.querySelector(
+      ".thp-publication-filters button.active"
+    ).dataset.filter;
+
+    const categories = article.dataset.categories.split(" ");
+    const matchesFilter =
+      selectedFilter === "all" || categories.includes(selectedFilter);
+
+    article.style.display =
+      matchesSearch && matchesFilter ? "" : "none";
   });
+});
 });
 </script>
