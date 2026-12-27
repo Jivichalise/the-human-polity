@@ -22,10 +22,11 @@ layout: default
       <time datetime="{{ page.date | date_to_xmlschema }}">
         {{ page.date | date: "%d %B %Y" }}
       </time>
-      {% if page.reading_time %}
-      <span class="meta-divider">·</span>
-      <span>{{ page.reading_time }} min read</span>
-      {% endif %}
+      {% assign word_count = content | number_of_words %}
+{% assign reading_time = word_count | divided_by: 200.0 | ceil %}
+
+<span class="meta-divider">·</span>
+<span>{{ reading_time }} min read</span>
     </div>
 
     <div class="thp-article-rule"></div>
