@@ -134,32 +134,55 @@ layout: default
 .thp-author-links a {
   color: #8C7047;
 }
-.thp-author-publications {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.thp-publications {
+  margin-top: 55px;
+  padding-top: 35px;
+  border-top: 1px solid #D8D0C0;
 }
 
-.thp-author-publications li {
-  padding: 18px 0;
-  border-bottom: 1px solid #D8D0C0;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.thp-author-publications a {
+.thp-publications h2 {
+  font: normal 25px Georgia, serif;
   color: #172D3D;
-  font: 20px/1.5 Georgia, serif;
+  margin-bottom: 28px;
+}
+
+.thp-publication-list {
+  border-top: 1px solid #D8D0C0;
+}
+
+.thp-publication-item {
+  padding: 24px 0;
+  border-bottom: 1px solid #D8D0C0;
+}
+
+.thp-publication-item h3 {
+  margin: 0 0 12px;
+  font: normal 21px/1.5 Georgia, serif;
+}
+
+.thp-publication-item h3 a {
+  color: #172D3D;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.thp-author-publications a:hover {
-  color: #8C7047;
+.thp-publication-item h3 a:hover {
+  color: #9A8058;
 }
 
-.thp-author-publications span {
+.thp-publication-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
   color: #687C83;
-  font: 12px 'DM Sans', sans-serif;
+  font: 11px 'DM Sans', sans-serif;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.thp-publication-divider {
+  color: #B49A70;
+  font-size: 15px;
 }
 </style>
