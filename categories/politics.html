@@ -1,0 +1,91 @@
+---
+layout: default
+title: Politics
+permalink: /categories/politics/
+---
+
+<section class="thp-category-page">
+  <div class="thp-category-label">RESEARCH CATEGORY</div>
+
+  <h1>Politics</h1>
+
+  <p class="thp-category-description">
+    Research and analysis on political systems, institutions, power,
+    political behaviour and contemporary political developments.
+  </p>
+
+  <div class="thp-category-list">
+    {% assign category_posts = site.categories["politics"] %}
+
+    {% for post in category_posts %}
+    <article class="thp-category-item">
+      <h2>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </h2>
+
+      <p>{{ post.date | date: "%d %B %Y" }}</p>
+
+      {% if post.excerpt %}
+      <div>{{ post.excerpt | markdownify }}</div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+.thp-category-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  color: #172D3D;
+}
+
+.thp-category-label {
+  color: #9A8058;
+  font: 600 11px 'DM Sans', sans-serif;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.thp-category-page h1 {
+  font: normal clamp(38px, 5vw, 54px) Georgia, serif;
+  margin: 0 0 20px;
+}
+
+.thp-category-description {
+  max-width: 720px;
+  color: #687C83;
+  font: 17px/1.8 Georgia, serif;
+  margin-bottom: 55px;
+}
+
+.thp-category-list {
+  border-top: 1px solid #D8D0C0;
+}
+
+.thp-category-item {
+  padding: 28px 0;
+  border-bottom: 1px solid #D8D0C0;
+}
+
+.thp-category-item h2 {
+  font: normal 24px/1.5 Georgia, serif;
+  margin: 0 0 12px;
+}
+
+.thp-category-item h2 a {
+  color: #172D3D;
+  text-decoration: none;
+}
+
+.thp-category-item h2 a:hover {
+  color: #9A8058;
+}
+
+.thp-category-item p {
+  color: #687C83;
+  font: 11px 'DM Sans', sans-serif;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+</style>
