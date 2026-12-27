@@ -108,28 +108,37 @@ permalink: /research/
   font: 17px/1.9 Georgia, serif;
   margin: 0;
 }
+
 .thp-research-fields {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0 45px;
-  margin-top: 20px;
-  border-top: 1px solid #D8D0C0;
+  gap: 22px;
+  margin-top: 35px;
 }
 
 .thp-research-field {
-  padding: 30px 0;
-  border-bottom: 1px solid #D8D0C0;
+  position: relative;
+  padding: 32px 30px;
+  background: #F3EFE5;
+  border: 1px solid #E3DCCF;
+  border-top: 3px solid #B49A70;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.thp-research-field:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(23, 45, 61, 0.08);
 }
 
 .thp-research-field span {
   color: #B49A70;
-  font: 600 11px 'DM Sans', sans-serif;
-  letter-spacing: 1.5px;
+  font: 600 12px 'DM Sans', sans-serif;
+  letter-spacing: 2px;
 }
 
 .thp-research-field h2 {
   font: normal 23px/1.4 Georgia, serif;
-  margin: 13px 0;
+  margin: 18px 0 13px;
 }
 
 .thp-research-field h2 a {
@@ -150,8 +159,8 @@ permalink: /research/
 @media (max-width: 700px) {
   .thp-research-fields {
     grid-template-columns: 1fr;
-    gap: 0;
   }
 }
+
 </style>
 
