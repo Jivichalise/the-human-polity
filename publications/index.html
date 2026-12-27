@@ -32,7 +32,20 @@ permalink: /publications/
         {% endif %}
         <div class="thp-publication-author">
           By {{ post.author | default: "The Human Polity" }}
-        </div>
+        </div> 
+        <div class="thp-publication-author">
+  By {{ post.author | default: "The Human Polity" }}
+</div>
+
+{% if post.categories.size > 0 %}
+  <div class="thp-publication-categories">
+    {% for category in post.categories %}
+      <a href="{{ '/categories/' | append: category | append: '/' | relative_url }}">
+        {{ category | replace: '-', ' ' | capitalize }}
+      </a>{% unless forloop.last %}<span> · </span>{% endunless %}
+    {% endfor %}
+  </div>
+{% endif %}
         <a class="thp-read-link" href="{{ post.url | relative_url }}">
           Read publication →
         </a>
