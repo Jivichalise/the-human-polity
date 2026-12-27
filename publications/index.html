@@ -25,7 +25,14 @@ permalink: /publications/
   <button data-filter="international-relations">International Relations ({{ site.categories['international-relations'] | size }})</button>
   <button data-filter="south-asian-politics">South Asian Politics ({{ site.categories['south-asian-politics'] | size }})</button>
 </div>
-
+<div class="thp-publication-search">
+  <input
+    type="search"
+    id="publicationSearch"
+    placeholder="Search publications by title, author or keyword..."
+    aria-label="Search publications"
+  >
+</div>
  
   {% assign posts = site.posts %}
 
