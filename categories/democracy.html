@@ -1,0 +1,34 @@
+---
+layout: default
+title: Democracy
+permalink: /categories/democracy/
+---
+
+<section class="thp-category-page">
+  <div class="thp-category-label">RESEARCH CATEGORY</div>
+
+  <h1>Democracy</h1>
+
+  <p class="thp-category-description">
+    Research and analysis on democratic institutions, political participation,
+    accountability and democratic change.
+  </p>
+
+  <div class="thp-category-list">
+    {% assign category_posts = site.categories["democracy"] %}
+
+    {% for post in category_posts %}
+    <article class="thp-category-item">
+      <h2>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </h2>
+
+      <p>{{ post.date | date: "%d %B %Y" }}</p>
+
+      {% if post.excerpt %}
+      <div>{{ post.excerpt | markdownify }}</div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
