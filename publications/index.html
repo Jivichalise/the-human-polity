@@ -38,7 +38,10 @@ permalink: /publications/
 
   {% if posts.size > 0 %}
     {% for post in posts %}
-      <article class="thp-publication-item" data-categories="{{ post.categories | join: ' ' }}">
+      <article class="thp-publication-item" data-categories="{{ post.categories | join: ' ' }}"> 
+        <div class="thp-publication-type">
+  {{ post.type | default: "Article" }}
+</div>
         <div class="thp-publication-date">
           {{ post.date | date: "%d %B %Y" }}
         </div>
