@@ -33,7 +33,22 @@ layout: default
     {% if page.scholar %}<p><a href="{{ page.scholar }}">Google Scholar</a></p>{% endif %}
   </section>
   {% endif %}
+{% assign author_posts = site.posts | where: "author", page.title %}
 
+{% if author_posts.size > 0 %}
+<section class="thp-author-section">
+  <h2>Publications</h2>
+
+  <ul class="thp-author-publications">
+    {% for post in author_posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <span>{{ post.date | date: "%B %d, %Y" }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
 </article>
 
 <style>
