@@ -147,4 +147,26 @@ permalink: /publications/
   text-decoration: none;
   margin-top: 14px;
 }
-</style>
+</style> 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const filters = document.querySelectorAll(".thp-publication-filters button");
+  const articles = document.querySelectorAll(".thp-publication-item");
+
+  filters.forEach(button => {
+    button.addEventListener("click", function () {
+      const selected = this.dataset.filter;
+
+      filters.forEach(item => item.classList.remove("active"));
+      this.classList.add("active");
+
+      articles.forEach(article => {
+        const categories = article.dataset.categories.split(" ");
+        const show = selected === "all" || categories.includes(selected);
+
+        article.style.display = show ? "" : "none";
+      });
+    });
+  });
+});
+</script>
