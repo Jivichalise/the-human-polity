@@ -200,7 +200,54 @@ layout: default
   border: 0;
   border-top: 1px solid #D8D0C0;
   margin: 40px 0;
+} 
+  
+/* Academic footnotes */
+
+.thp-article-body sup {
+  font-size: 0.72em;
+  line-height: 0;
 }
+
+.thp-article-body sup a {
+  color: #9A8058;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.thp-article-body .footnotes {
+  border-top: 1px solid #D8D0C0;
+  margin-top: 65px;
+  padding-top: 25px;
+  color: #687C83;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.thp-article-body .footnotes::before {
+  content: "NOTES";
+  display: block;
+  color: #172D3D;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.thp-article-body .footnotes ol {
+  padding-left: 22px;
+}
+
+.thp-article-body .footnotes li {
+  padding-left: 8px;
+  margin-bottom: 12px;
+}
+
+.thp-article-body .footnotes a {
+  color: #9A8058;
+}
+
 
 .thp-article-end {
   max-width: 740px;
