@@ -207,7 +207,8 @@ permalink: /publications/
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const filters = document.querySelectorAll(".thp-publication-filters button");
-  const articles = document.querySelectorAll(".thp-publication-item");
+  const articles = document.querySelectorAll(".thp-publication-item"); 
+  const searchInput = document.getElementById("publicationSearch");
 
   filters.forEach(button => {
     button.addEventListener("click", function () {
