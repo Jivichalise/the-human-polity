@@ -36,6 +36,34 @@ layout: default
 {% assign author_posts = site.posts | where: "author", page.title %}
 
 {% if author_posts.size > 0 %}
+<section class="thp-author-section thp-publications">
+  <h2>Selected Publications</h2>
+
+  <div class="thp-publication-list">
+    {% for post in author_posts %}
+    <article class="thp-publication-item">
+
+      <h3>
+        <a href="{{ post.url | relative_url }}">
+          {{ post.title }}
+        </a>
+      </h3>
+
+      <div class="thp-publication-meta">
+        <span>{{ post.date | date: "%d %B %Y" }}</span>
+
+        {% if post.categories.size > 0 %}
+        <span class="thp-publication-divider">·</span>
+        <span>{{ post.categories | join: " / " }}</span>
+        {% endif %}
+      </div>
+
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% if author_posts.size > 0 %}
 <section class="thp-author-section">
   <h2>Publications</h2>
 
