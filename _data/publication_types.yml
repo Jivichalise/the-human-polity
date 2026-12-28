@@ -1,0 +1,24 @@
+
+- name: Research Article
+  slug: research-articles
+  description: Original scholarly research offering evidence-based contributions to academic debates.
+
+- name: Working Paper
+  slug: working-papers
+  description: Research in progress circulated to encourage discussion, feedback and scholarly engagement.
+
+- name: Policy Brief
+  slug: policy-briefs
+  description: Concise, evidence-based analysis of policy issues, with practical findings and recommendations.
+
+- name: Commentary
+  slug: commentaries
+  description: Critical interpretation and analysis of political, social and international developments.
+
+- name: Book Review
+  slug: book-reviews
+  description: Critical assessments of books relevant to politics, governance, society and international affairs.
+
+- name: Literature Review
+  slug: literature-reviews
+  description: Critical synthesis of existing scholarship, research traditions and debates.
