@@ -52,8 +52,15 @@ permalink: /publications/
           <p>{{ post.excerpt | strip_html }}</p>
         {% endif %}
         
-        <div class="thp-publication-author">
-  By {{ post.author | default: "The Human Polity" }}
+        {% assign author_profile = site.authors | where: "title", post.author | first %}
+
+<div class="thp-publication-author">
+  By
+  {% if author_profile %}
+    <a href="{{ author_profile.url | relative_url }}">{{ post.author }}</a>
+  {% else %}
+    {{ post.author | default: "The Human Polity" }}
+  {% endif %}
 </div>
 
 {% if post.categories.size > 0 %}
