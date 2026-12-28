@@ -234,27 +234,101 @@ permalink: /publications/
   text-decoration: none;
   margin-top: 14px;
 } 
-    .thp-publication-filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin: 22px 0 28px;
-  }
+    
+/* PUBLICATION FILTERS */
 
-  .thp-publication-filters button {
-    width: 100%;
-    padding: 10px 6px;
-    font-size: 11px;
-    line-height: 1.4;
-    text-align: center;
-  }
+.thp-filter-heading {
+  color: #92764e;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 30px 0 15px;
+}
 
-.thp-publication-filters button:hover,
-.thp-publication-filters button.active {
+.thp-category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 32px;
+}
+
+.thp-category-filters button {
+  background: transparent;
+  border: 1px solid #ded8cc;
+  border-radius: 2px;
+  color: #52636b;
+  padding: 10px 15px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: .2px;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.thp-type-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 30px;
+}
+
+.thp-type-filters button {
+  min-height: 58px;
+  padding: 14px 15px;
+  background: #f7f5ef;
+  border: 1px solid #e3ded3;
+  border-left: 2px solid #b49a70;
+  border-radius: 2px;
+  color: #172d3d;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.thp-category-filters button:hover,
+.thp-type-filters button:hover {
+  border-color: #b49a70;
+  color: #172d3d;
+}
+
+.thp-category-filters button.active,
+.thp-type-filters button.active {
   background: #172d3d;
   border-color: #172d3d;
   color: #f3efe5;
-} 
+}
+
+.thp-type-filters button.active {
+  border-left: 3px solid #b49a70;
+}
+
+@media (max-width: 600px) {
+  .thp-type-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .thp-type-filters button {
+    min-height: 58px;
+    padding: 12px 10px;
+    font-size: 11px;
+  }
+
+  .thp-category-filters {
+    gap: 7px;
+  }
+
+  .thp-category-filters button {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+}
+ 
   .thp-publication-search {
   margin: 0 0 35px;
 }
