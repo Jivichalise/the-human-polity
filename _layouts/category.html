@@ -34,8 +34,20 @@ layout: default
       </h2>
 
       <div class="thp-category-meta">
-        {{ post.date | date: "%d %B %Y" }}
-      </div>
+  {{ post.date | date: "%d %B %Y" }}
+
+  <span> · </span>
+
+  {% assign author_profile = site.authors | where: "title", post.author | first %}
+
+  {% if author_profile %}
+    <a href="{{ author_profile.url | relative_url }}">
+      {{ post.author }}
+    </a>
+  {% else %}
+    {{ post.author | default: "The Human Polity" }}
+  {% endif %}
+</div>
 
       {% if post.excerpt %}
       <div class="thp-category-excerpt">
