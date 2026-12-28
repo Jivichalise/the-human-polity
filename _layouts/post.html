@@ -22,9 +22,15 @@ layout: default
 
     <div class="thp-article-meta">
 <span>By
-  <a class="thp-author-link" href="{{ '/authors/the-human-polity/' | relative_url }}">
+  {% assign author_profile = site.authors | where: "title", page.author | first %}
+
+  {% if author_profile %}
+    <a class="thp-author-link" href="{{ author_profile.url | relative_url }}">
+      {{ page.author }}
+    </a>
+  {% else %}
     {{ page.author | default: "The Human Polity" }}
-  </a>
+  {% endif %}
 </span>      
       <span class="meta-divider">·</span>
       <time datetime="{{ page.date | date_to_xmlschema }}">
