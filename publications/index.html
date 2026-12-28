@@ -81,9 +81,9 @@ permalink: /publications/
       {% assign publication_type = site.data.publication_types | where: "name", post.type | first %}
 <article class="thp-publication-item"
          data-categories="{{ post.categories | join: ' ' }}"
-         data-type="{{ publication_type.slug }}"> 
+         data-type="{{ publication_type.slug | default: 'unclassified' }}"> 
         <div class="thp-publication-type">
-  {{ post.type | default: "Article" }}
+  {{ post.type | default: "Publication" }}
 </div>
         <div class="thp-publication-date">
           {{ post.date | date: "%d %B %Y" }}
@@ -314,42 +314,90 @@ permalink: /publications/
 </style> 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  const filters = document.querySelectorAll(".thp-publication-filters button");
-  const articles = document.querySelectorAll(".thp-publication-item"); 
+
+  const filters = document.querySelectorAll(
+    ".thp-publication-filters button"
+  );
+
+  const articles = document.querySelectorAll(
+    ".thp-publication-item"
+  );
+
   const searchInput = document.getElementById("publicationSearch");
 
+  let activeCategory = "all";
+  let activeType = "all";
+  let searchQuery = "";
+
+  function filterPublications() {
+
+    articles.forEach(article => {
+
+      const categories = (article.dataset.categories || "").split(" ");
+      const type = article.dataset.type || "unclassified";
+
+      const matchesCategory =
+        activeCategory === "all" ||
+        categories.includes(activeCategory);
+
+      const matchesType =
+        activeType === "all" ||
+        type === activeType;
+
+      const matchesSearch =
+        article.textContent.toLowerCase().includes(searchQuery);
+
+      article.style.display =
+        matchesCategory && matchesType && matchesSearch
+          ? ""
+          : "none";
+
+    });
+
+  }
+
   filters.forEach(button => {
+
     button.addEventListener("click", function () {
+
+      const group = this.dataset.group;
       const selected = this.dataset.filter;
 
-      filters.forEach(item => item.classList.remove("active"));
+      const groupFilters = document.querySelectorAll(
+        '.thp-publication-filters button[data-group="' + group + '"]'
+      );
+
+      groupFilters.forEach(item => {
+        item.classList.remove("active");
+      });
+
       this.classList.add("active");
 
-      articles.forEach(article => {
-        const categories = article.dataset.categories.split(" ");
-        const show = selected === "all" || categories.includes(selected);
+      if (group === "category") {
+        activeCategory = selected;
+      }
 
-        article.style.display = show ? "" : "none";
-      });
-    }); 
-  }); 
-  searchInput.addEventListener("input", function () {
-  const query = this.value.toLowerCase().trim();
+      if (group === "type") {
+        activeType = selected;
+      }
 
-  articles.forEach(article => {
-    const text = article.textContent.toLowerCase();
-    const matchesSearch = text.includes(query);
-    const selectedFilter = document.querySelector(
-      ".thp-publication-filters button.active"
-    ).dataset.filter;
+      filterPublications();
 
-    const categories = article.dataset.categories.split(" ");
-    const matchesFilter =
-      selectedFilter === "all" || categories.includes(selectedFilter);
+    });
 
-    article.style.display =
-      matchesSearch && matchesFilter ? "" : "none";
   });
-});
+
+  if (searchInput) {
+
+    searchInput.addEventListener("input", function () {
+
+      searchQuery = this.value.toLowerCase().trim();
+
+      filterPublications();
+
+    });
+
+  }
+
 });
 </script>
