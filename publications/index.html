@@ -17,26 +17,52 @@ permalink: /publications/
   <h2>Latest publications</h2> 
   
 
-<div class="thp-publication-filters thp-category-filters">
-  <button class="active" data-filter="all">All ({{ site.posts.size }})</button>
-  <button data-filter="democracy">Democracy ({{ site.categories['democracy'] | size }})</button>
-  <button data-filter="politics">Politics ({{ site.categories['politics'] | size }})</button>
-  <button data-filter="governance">Governance ({{ site.categories['governance'] | size }})</button>
-  <button data-filter="political-economy">Political Economy ({{ site.categories['political-economy'] | size }})</button>
-  <button data-filter="international-relations">International Relations ({{ site.categories['international-relations'] | size }})</button>
-  <button data-filter="south-asian-politics">South Asian Politics ({{ site.categories['south-asian-politics'] | size }})</button>
-</div>
-
 <div class="thp-publication-type-filters">
+
+  <div class="thp-filter-heading">FILTER BY SUBJECT</div>
+
+  <div class="thp-publication-filters thp-category-filters">
+    <button class="active" data-group="category" data-filter="all">
+      All ({{ site.posts.size }})
+    </button>
+    <button data-group="category" data-filter="democracy">
+      Democracy ({{ site.categories['democracy'] | size }})
+    </button>
+    <button data-group="category" data-filter="politics">
+      Politics ({{ site.categories['politics'] | size }})
+    </button>
+    <button data-group="category" data-filter="governance">
+      Governance ({{ site.categories['governance'] | size }})
+    </button>
+    <button data-group="category" data-filter="political-economy">
+      Political Economy ({{ site.categories['political-economy'] | size }})
+    </button>
+    <button data-group="category" data-filter="international-relations">
+      International Relations ({{ site.categories['international-relations'] | size }})
+    </button>
+    <button data-group="category" data-filter="south-asian-politics">
+      South Asian Politics ({{ site.categories['south-asian-politics'] | size }})
+    </button>
+  </div>
+
   <div class="thp-filter-heading">FILTER BY PUBLICATION TYPE</div>
-  <div class="thp-publication-filters">
+
+  <div class="thp-publication-filters thp-type-filters">
+
+    <button class="active" data-group="type" data-filter="all">
+      All types ({{ site.posts.size }})
+    </button>
+
     {% for publication_type in site.data.publication_types %}
       {% assign type_posts = site.posts | where: "type", publication_type.name %}
-      <button data-filter="{{ publication_type.slug }}">
+
+      <button data-group="type" data-filter="{{ publication_type.slug }}">
         {{ publication_type.name }} ({{ type_posts.size }})
       </button>
     {% endfor %}
+
   </div>
+
 </div>
 
 <div class="thp-publication-search">
