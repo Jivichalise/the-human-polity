@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-<title id="title">The Human Polity emblem</title>
-<circle cx="32" cy="32" r="27.5" fill="none" stroke="#B49A70" stroke-width="1.2"/>
-<circle cx="32" cy="32" r="21" fill="none" stroke="#172D3D" stroke-width=".7" opacity=".55"/>
-<path d="M32 9v46M9 32h46" stroke="#B49A70" stroke-width=".7" opacity=".65"/>
-<path d="M17 18h30M17 46h30" stroke="#172D3D" stroke-width=".7" opacity=".4"/>
-<text x="32" y="37.2" text-anchor="middle" fill="#172D3D" font-family="Georgia, 'Times New Roman', serif" font-size="16" letter-spacing="-1.1">THP</text>
+  <title id="title">The Human Polity — civic portico emblem</title>
+  <g fill="none" stroke="#172D3D" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M8 22 32 9l24 13" stroke-width="2.6"/>
+    <path d="M12 25h40M10 53h44" stroke-width="2.2"/>
+    <path d="M17 28v22M27 28v22M37 28v22M47 28v22" stroke-width="2.5"/>
+  </g>
+  <path d="M8 22 32 9l24 13" fill="none" stroke="#B49A70" stroke-width="2.2" stroke-linejoin="miter"/>
+  <path d="M7 56h50" stroke="#B49A70" stroke-width="2.2"/>
 </svg>
