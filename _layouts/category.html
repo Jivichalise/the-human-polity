@@ -1,134 +1,25 @@
 ---
 layout: default
 ---
-
-<section class="thp-category-page">
-
-  <header class="thp-category-header">
-    <div class="thp-category-label">RESEARCH CATEGORY</div>
-
-    <h1>{{ page.title }}</h1>
-
-    {% if page.description %}
-    <p class="thp-category-description">
-      {{ page.description }}
-    </p>
-    {% endif %}
+<section class="listing-shell">
+  <header class="listing-intro">
+    <div class="page-kicker">THE HUMAN POLITY / RESEARCH AREA</div>
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.description %}<p class="page-intro">{{ page.description }}</p>{% endif %}
   </header>
-
-  <div class="thp-category-list">
-
-    {% assign category_posts = site.categories[page.category] %}
-{% if category_posts.size == 0 %}
-  <p class="thp-category-empty">
-    Research and analysis in this field will appear here as publications are developed.
-  </p>
-{% endif %}
+  {% assign category_posts = site.categories[page.category] %}
+  <div class="taxonomy-list">
+    {% if category_posts.size == 0 %}
+      <div class="empty-publications"><p>Research and analysis in this field will appear here as publications are developed.</p><a class="text-link" href="{{ '/publications/' | relative_url }}">Explore all publications <span>→</span></a></div>
+    {% endif %}
     {% for post in category_posts %}
-    <article class="thp-category-item">
-
-      <h2>
-        <a href="{{ post.url | relative_url }}">
-          {{ post.title }}
-        </a>
-      </h2>
-
-      <div class="thp-category-meta">
-  {{ post.date | date: "%d %B %Y" }}
-
-  <span> · </span>
-
-  {% assign author_profile = site.authors | where: "title", post.author | first %}
-
-  {% if author_profile %}
-    <a href="{{ author_profile.url | relative_url }}">
-      {{ post.author }}
-    </a>
-  {% else %}
-    {{ post.author | default: "The Human Polity" }}
-  {% endif %}
-</div>
-
-      {% if post.excerpt %}
-      <div class="thp-category-excerpt">
-        {{ post.excerpt | markdownify }}
-      </div>
-      {% endif %}
-
-    </article>
+      <article class="taxonomy-card">
+        <span class="archive-type">{{ post.type | default: "Publication" }}{% if post.demonstration %} · SAMPLE{% endif %}</span>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <div class="archive-meta">{{ post.date | date: "%d %B %Y" }} · By {{ post.author | default: "The Human Polity" }}</div>
+        {% if post.excerpt %}<p>{{ post.excerpt | strip_html }}</p>{% endif %}
+        <a class="archive-read" href="{{ post.url | relative_url }}">READ PUBLICATION <span>↗</span></a>
+      </article>
     {% endfor %}
-
   </div>
-
 </section>
-
-<style>
-.thp-category-page {
-  width: calc(100% - 40px);
-  max-width: 1000px;
-  margin: 0 auto;
-  color: #172D3D;
-}
-
-.thp-category-header {
-  padding: 25px 0 40px;
-  border-bottom: 1px solid #D8D0C0;
-  margin-bottom: 35px;
-}
-
-.thp-category-label {
-  color: #9A8058;
-  font: 600 11px 'DM Sans', sans-serif;
-  letter-spacing: 2px;
-  margin-bottom: 22px;
-}
-
-.thp-category-page h1 {
-  font: normal clamp(38px, 5vw, 54px) Georgia, serif;
-  margin: 0 0 20px;
-}
-
-.thp-category-description {
-  max-width: 720px;
-  color: #687C83;
-  font: 17px/1.8 Georgia, serif;
-  margin: 0;
-}
-
-.thp-category-list {
-  border-top: 1px solid #D8D0C0;
-}
-
-.thp-category-item {
-  padding: 28px 0;
-  border-bottom: 1px solid #D8D0C0;
-}
-
-.thp-category-item h2 {
-  font: normal 24px/1.5 Georgia, serif;
-  margin: 0 0 12px;
-}
-
-.thp-category-item h2 a {
-  color: #172D3D;
-  text-decoration: none;
-}
-
-.thp-category-item h2 a:hover {
-  color: #9A8058;
-}
-
-.thp-category-meta {
-  color: #687C83;
-  font: 11px 'DM Sans', sans-serif;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-}
-
-.thp-category-excerpt {
-  max-width: 750px;
-  color: #687C83;
-  font: 15px/1.8 Georgia, serif;
-  margin-top: 12px;
-}
-</style>
