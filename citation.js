@@ -90,7 +90,7 @@
           const citationItems = [];
           let invalid = false;
           for (const part of parts) {
-            const parsed = part.match(/^([a-zA-Z0-9_-]+)(?:,\s*(p{1,2}\.?|chapter|para\.?|section)\s*([\w–-]+))?$/i);
+            const parsed = part.trim().replace(/^@/, '').match(/^([a-zA-Z0-9_-]+)(?:,\s*(p{1,2}\.?|chapter|para\.?|section)\s*([\w–-]+))?$/i);
             if (!parsed || !items[parsed[1]]) { invalid = true; break; }
             const citationItem = { id: parsed[1] };
             if (parsed[3]) {
