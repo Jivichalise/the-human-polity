@@ -14,39 +14,42 @@
     });
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-    document.addEventListener('click', event => { if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu(); });
+    document.addEventListener('click', event => {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+    });
   }
 
   const search = document.querySelector('[data-publication-search]');
-  const filters = document.querySelectorAll('[data-filter-value]');
-  const cards = document.querySelectorAll('[data-publication-card]');
+  const filters = [...document.querySelectorAll('[data-filter-value]')];
+  const cards = [...document.querySelectorAll('[data-publication-card]')];
   if (search || filters.length) {
-    let activeType = 'all';
-    let activeCategory = 'all';
+    const active = { type: 'all', category: 'all' };
     const apply = () => {
-      const term = (search?.value || '').trim().toLowerCase();
+      const term = (search?.value || '').trim().toLocaleLowerCase();
       cards.forEach(card => {
         const types = (card.dataset.type || '').split('|');
         const categories = (card.dataset.categories || '').split('|');
-        const haystack = (card.dataset.search || card.textContent).toLowerCase();
-        const visible = (activeType === 'all' || types.includes(activeType)) &&
-          (activeCategory === 'all' || categories.includes(activeCategory)) && haystack.includes(term);
+        const haystack = (card.dataset.search || card.textContent).toLocaleLowerCase();
+        const visible = (active.type === 'all' || types.includes(active.type)) &&
+          (active.category === 'all' || categories.includes(active.category)) &&
+          haystack.includes(term);
         card.hidden = !visible;
       });
       const empty = document.querySelector('[data-filter-empty]');
-      if (empty) empty.hidden = [...cards].some(card => !card.hidden);
+      if (empty) empty.hidden = cards.some(card => !card.hidden);
     };
     filters.forEach(button => button.addEventListener('click', () => {
       const group = button.dataset.filterGroup;
-      const value = button.dataset.filterValue;
-      document.querySelectorAll(`[data-filter-group="${group}"]`).forEach(item => {
-        item.classList.toggle('is-active', item === button);
-        item.setAttribute('aria-pressed', String(item === button));
+      if (!Object.prototype.hasOwnProperty.call(active, group)) return;
+      active[group] = button.dataset.filterValue;
+      document.querySelectorAll('[data-filter-group="' + group + '"]').forEach(item => {
+        const selected = item === button;
+        item.classList.toggle('is-active', selected);
+        item.setAttribute('aria-pressed', String(selected));
       });
-      if (group === 'type') activeType = value;
-      if (group === 'category') activeCategory = value;
       apply();
     }));
     search?.addEventListener('input', apply);
+    apply();
   }
 })();
