@@ -1,4 +1,4 @@
-name: Validate THP website
+name: Validate THP website (Jekyll build)
 
 on:
   push:
