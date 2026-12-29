@@ -1,6 +1,6 @@
 # Publishing on The Human Polity — no coding required
 
-THP uses Pages CMS, a visual editor that saves directly to the GitHub repository. You write articles in a form; you do not edit website code.
+THP is configured for Pages CMS, a visual editor that can save publications directly to the GitHub repository. You write articles in a form; you do not edit website code.
 
 ## First-time setup
 
@@ -8,25 +8,22 @@ THP uses Pages CMS, a visual editor that saves directly to the GitHub repository
 2. Choose **Sign in with GitHub**.
 3. Authorise the Pages CMS GitHub App for the GitHub account that owns `the-human-polity`.
 4. Select the `the-human-polity` repository.
-5. Pages CMS reads the `.pages.yml` file and shows **Publications** and **Authors and contributors**.
+5. Pages CMS reads the `.pages.yml` file and shows the configured publication and author collections.
 
 ## Publish a new article
 
-1. Open **Publications**.
-2. Select **New publication**.
-3. Enter the title and subtitle.
-4. Choose the author and publication date.
-5. Select one of the six publication types.
-6. Choose one or more research areas.
-7. Write a short summary. This appears in the publication archive and homepage.
-8. Write or paste the article in **Article content**. Use the visual editor for normal paragraphs, headings, lists, links and quotations.
-9. Add a cover image and image description if needed.
-10. Add references one at a time in **References and bibliography**.
-11. Leave **Feature on homepage** off unless this is the lead publication.
-12. Leave **Mark as illustrative sample** off for genuine THP publications.
-13. Save. Pages CMS commits the article to GitHub. GitHub Pages then rebuilds the website.
+1. Open **Publications** and select **New publication**.
+2. Enter the title, subtitle, author and publication date.
+3. Select one of the six publication types and one or more research areas.
+4. Write a short summary for the archive and homepage.
+5. Add the article in **Article content**. Use the editor for paragraphs, headings, lists, links and quotations.
+6. Add a cover image and image description if needed.
+7. Add references and bibliography entries where relevant.
+8. Leave **Feature on homepage** off unless this is the lead publication.
+9. Leave **Mark as illustrative sample** off for genuine THP publications.
+10. Save. Pages CMS commits the article to GitHub; GitHub Pages then rebuilds the website.
 
-## The six publication types
+## Publication types
 
 - Research Papers
 - Policy Briefs
@@ -37,19 +34,13 @@ THP uses Pages CMS, a visual editor that saves directly to the GitHub repository
 
 ## Research areas
 
-- democracy
-- politics
-- governance
-- political-economy
-- international-relations
-- south-asian-politics
+- Democracy
+- Politics
+- Governance
+- Political Economy
+- International Relations
+- South Asian Politics
 
-## Authors
+## Before public launch
 
-Add a contributor under **Authors and contributors** first. The profile can include their name, position, affiliation and biography. For a publication, enter the author's name in the Author field exactly as it appears on their profile.
-
-## Before the first public launch
-
-The three included articles are sample content to demonstrate the layouts and publication types. They are visibly marked as illustrative samples. Replace or remove them once THP has its first approved publications.
-
-The contact section intentionally does not show an email address until the THP email account is active. Social media links can be added after the accounts exist.
+The publications currently in the repository are illustrative sample content, not commissioned or endorsed THP research. Review, replace or remove them before presenting the site as a live publication. The email address and social media links are intentionally omitted until official accounts are created.
