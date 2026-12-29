@@ -29,7 +29,7 @@
     if (source.volume) item.volume = String(source.volume);
     if (source.issue) item.issue = String(source.issue);
     if (source.page) item.page = String(source.page);
-    if (source.DOI) item.DOI = String(source.DOI).replace(/^https?:\\/\\/(dx\\.)?doi\\.org\\//i, '');
+    if (source.DOI) item.DOI = String(source.DOI).replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
     if (source.URL) item.URL = source.URL;
     return item;
   };
@@ -77,7 +77,7 @@
       let citationIndex = 0;
       for (const node of textNodes) {
         const value = node.nodeValue;
-        const pattern = /\\[\\@([^\\]]+)\\]/g;
+        const pattern = /\[\@([^\]]+)\]/g;
         if (!pattern.test(value)) continue;
         pattern.lastIndex = 0;
         const fragment = document.createDocumentFragment();
@@ -86,16 +86,16 @@
         while ((match = pattern.exec(value)) !== null) {
           fragment.append(document.createTextNode(value.slice(last, match.index)));
           const token = match[1].trim();
-          const parts = token.split(/\\s*;\\s*/);
+          const parts = token.split(/\s*;\s*/);
           const citationItems = [];
           let invalid = false;
           for (const part of parts) {
-            const parsed = part.match(/^([a-zA-Z0-9_-]+)(?:,\\s*(p{1,2}\\.?|chapter|para\\.?|section)\\s*([\\w–-]+))?$/i);
+            const parsed = part.match(/^([a-zA-Z0-9_-]+)(?:,\s*(p{1,2}\.?|chapter|para\.?|section)\s*([\w–-]+))?$/i);
             if (!parsed || !items[parsed[1]]) { invalid = true; break; }
             const citationItem = { id: parsed[1] };
             if (parsed[3]) {
               citationItem.locator = parsed[3];
-              citationItem.label = /^p/i.test(parsed[2]) ? 'page' : parsed[2].toLowerCase().replace(/\\.?$/, '');
+              citationItem.label = /^p/i.test(parsed[2]) ? 'page' : parsed[2].toLowerCase().replace(/\.?$/, '');
             }
             citationItems.push(citationItem);
           }
