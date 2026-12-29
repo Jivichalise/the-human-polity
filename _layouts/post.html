@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{% assign author_profile = site.authors | where: "slug", page.author_id | first %}
+{% assign author_profile = site.authors | where: "author_key", page.author_id | first %}
 {% assign author_name = author_profile.title | default: page.author | default: "The Human Polity" %}
 {% assign academic_publication = false %}
 {% if page.type == "Research Papers" or page.type == "Policy Briefs" or page.type == "Reports" %}{% assign academic_publication = true %}{% endif %}
