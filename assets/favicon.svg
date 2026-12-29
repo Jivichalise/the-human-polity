@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="5" fill="#172D3D"/>
-<text x="32" y="40" text-anchor="middle" fill="#F3EFE5" font-family="Georgia, 'Times New Roman', serif" font-size="19" letter-spacing="-1">THP</text>
-<rect x="11" y="49" width="42" height="3" fill="#B49A70"/>
+  <rect width="64" height="64" rx="7" fill="#172D3D"/>
+  <g fill="none" stroke="#F3EFE5" stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.8">
+    <path d="M9 24 32 11l23 13M12 27h40M16 29v22M27 29v22M37 29v22M48 29v22M9 54h46"/>
+  </g>
+  <path d="M7 57h50" stroke="#B49A70" stroke-width="2.4"/>
 </svg>
