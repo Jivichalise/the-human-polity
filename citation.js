@@ -62,8 +62,8 @@
       engine.setOutputFormat('html');
       const proseRoot = document.querySelector('.article-body .prose');
       const citedIds = new Set();
-      for (const match of (proseRoot?.textContent || '').matchAll(/\\[@([^\\]]+)\\]/g)) {
-        for (const part of match[1].split(/\\s*;\\s*/)) {
+      for (const match of (proseRoot?.textContent || '').matchAll(/\[@([^\]]+)\]/g)) {
+        for (const part of match[1].split(/\s*;\s*/)) {
           const key = part.trim().replace(/^@/, '').match(/^([a-zA-Z0-9_-]+)/);
           if (key && items[key[1]]) citedIds.add(key[1]);
         }
