@@ -24,7 +24,20 @@
       if (source.issued.day) date.push(Number(source.issued.day));
       item.issued = { 'date-parts': [date] };
     }
+    if (source.accessed && source.accessed.year) {
+      const date = [Number(source.accessed.year)];
+      if (source.accessed.month) date.push(Number(source.accessed.month));
+      if (source.accessed.day) date.push(Number(source.accessed.day));
+      item.accessed = { 'date-parts': [date] };
+    }
+    if (Array.isArray(source.editor) && source.editor.length) {
+      item.editor = source.editor.filter(person => person.family).map(person => ({
+        family: person.family,
+        ...(person.given ? { given: person.given } : {})
+      }));
+    }
     if (source.container_title) item['container-title'] = source.container_title;
+    if (source.edition) item.edition = String(source.edition);
     if (source.publisher) item.publisher = source.publisher;
     if (source.volume) item.volume = String(source.volume);
     if (source.issue) item.issue = String(source.issue);

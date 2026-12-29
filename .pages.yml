@@ -150,6 +150,18 @@ content:
               - name: given
                 label: Given name or initials
                 type: string
+          - name: editor
+            label: Editors (for edited books and chapters)
+            type: object
+            list: true
+            fields:
+              - name: family
+                label: Family name
+                type: string
+                required: true
+              - name: given
+                label: Given name or initials
+                type: string
           - name: title
             label: Title
             type: string
@@ -173,6 +185,9 @@ content:
               - name: day
                 label: Day (optional)
                 type: number
+          - name: edition
+            label: Edition
+            type: string
           - name: volume
             label: Volume
             type: string
@@ -186,6 +201,19 @@ content:
             label: DOI
             type: string
             description: Enter the DOI identifier, e.g. 10.1234/example. Do not enter a made-up DOI.
+          - name: accessed
+            label: Retrieval date (only when required)
+            type: object
+            fields:
+              - name: year
+                label: Year
+                type: number
+              - name: month
+                label: Month
+                type: number
+              - name: day
+                label: Day
+                type: number
           - name: URL
             label: URL
             type: string
@@ -236,6 +264,8 @@ content:
       - name: photo
         label: Author portrait
         type: image
+        options:
+          media: publication-images
       - name: photo_alt
         label: Portrait description
         type: string
