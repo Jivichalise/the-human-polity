@@ -27,3 +27,14 @@
 .featured-image{display:block;overflow:hidden;background:var(--paper-2)}
 .featured-image img{display:block;width:100%;max-height:300px;object-fit:cover}
 @media(max-width:700px){.featured-publication{grid-template-columns:1fr;gap:20px}.featured-image img{max-height:220px}}
+
+/* Compact navigation for tablet widths */
+@media(max-width:1000px){
+  .header-inner{height:76px}
+  .menu-toggle{display:block}
+  .primary-nav{display:none;position:absolute;top:76px;left:0;right:0;padding:14px 20px 22px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}
+  .primary-nav.is-open{display:flex}
+  .primary-nav>a{padding:12px 2px;border-bottom:1px solid rgba(217,210,197,.65)}
+  .primary-nav>a[aria-current=page]:after{display:none}
+  .primary-nav .nav-contact{margin-top:12px;text-align:center;border:1px solid var(--gold)}
+}

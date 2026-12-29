@@ -4,7 +4,7 @@ layout: default
 <article class="article-shell"><header class="article-header">
 <div class="article-type">{{ page.type | default: "PUBLICATION" }}{% if page.categories.size > 0 %} <span>·</span> {{ page.categories | join: " · " | replace: "-", " " }}{% endif %}</div>
 <h1 class="article-title">{{ page.title }}</h1>{% if page.subtitle or page.excerpt %}<p class="article-subtitle">{{ page.subtitle | default: page.excerpt }}</p>{% endif %}
-<div class="article-meta"><span>By {{ page.author | default: "The Human Polity" }}</span><span>{{ page.date | date: "%d %B %Y" }}</span>{% assign words = content | number_of_words %}{% assign minutes = words | divided_by: 200.0 | ceil %}<span>{{ minutes }} min read</span>{% if page.demonstration %}<span>Illustrative sample</span>{% endif %}</div><div class="article-rule"></div></header>
+<div class="article-meta"><span>By {{ page.author | default: "The Human Polity" }}</span><span>{{ page.date | date: "%d %B %Y" }}</span>{% assign words = content | number_of_words %}{% assign minutes = words | divided_by: 200.0 | ceil %}<span>{{ minutes }} min read</span></div><div class="article-rule"></div></header>
 {% if page.hero_image %}<figure class="article-hero"><img src="{{ page.hero_image | relative_url }}" alt="{{ page.hero_alt | default: page.title | escape }}">{% if page.hero_caption %}<figcaption>{{ page.hero_caption }}{% if page.hero_credit %} — {{ page.hero_credit }}{% endif %}</figcaption>{% endif %}</figure>{% endif %}
 <div class="article-body"><div class="prose">{{ content }}</div></div>
 {% if page.references %}<section class="article-references"><h2>References</h2><ol>{% for reference in page.references %}<li>{{ reference | markdownify }}</li>{% endfor %}</ol></section>{% endif %}

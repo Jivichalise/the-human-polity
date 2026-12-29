@@ -20,7 +20,6 @@ THP is configured for Pages CMS, a visual editor that can save publications dire
 6. Add a cover image and image description if needed.
 7. Add references and bibliography entries where relevant.
 8. Leave **Feature on homepage** off unless this is the lead publication.
-9. Leave **Mark as illustrative sample** off for genuine THP publications.
 10. Save. Pages CMS commits the article to GitHub; GitHub Pages then rebuilds the website.
 
 ## Publication types
@@ -43,4 +42,4 @@ THP is configured for Pages CMS, a visual editor that can save publications dire
 
 ## Before public launch
 
-The publications currently in the repository are illustrative sample content, not commissioned or endorsed THP research. Review, replace or remove them before presenting the site as a live publication. The email address and social media links are intentionally omitted until official accounts are created.
+The publication archive is currently empty. Only add work that has completed the appropriate research, fact-checking and editorial review. The email address and social media links are intentionally omitted until official accounts are created.

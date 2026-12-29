@@ -13,7 +13,7 @@ permalink: /analysis/
     {% assign articles = site.posts %}
     {% assign analysis_count = 0 %}
     {% for post in articles %}
-      {% if post.section == 'analysis' or post.type == 'Analytical Essays' or post.type == 'Commentary and Opinion' %}
+      {% if post.section == 'analysis' or post.type == 'Commentary and Opinion' %}
         {% assign analysis_count = analysis_count | plus: 1 %}
         <article class="archive-item">
           <div class="archive-date">{{ post.date | date: "%d %B %Y" }}</div>
