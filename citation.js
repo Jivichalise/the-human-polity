@@ -60,10 +60,18 @@
       };
       const engine = new window.CSL.Engine(sys, style, 'en-US');
       engine.setOutputFormat('html');
-      engine.updateItems(Object.keys(items));
+      const proseRoot = document.querySelector('.article-body .prose');
+      const citedIds = new Set();
+      for (const match of (proseRoot?.textContent || '').matchAll(/\\[@([^\\]]+)\\]/g)) {
+        for (const part of match[1].split(/\\s*;\\s*/)) {
+          const key = part.trim().replace(/^@/, '').match(/^([a-zA-Z0-9_-]+)/);
+          if (key && items[key[1]]) citedIds.add(key[1]);
+        }
+      }
+      engine.updateItems([...citedIds]);
 
       const textNodes = [];
-      const walker = document.createTreeWalker(document.querySelector('.article-body .prose'), NodeFilter.SHOW_TEXT, {
+      const walker = document.createTreeWalker(proseRoot, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
           if (!node.nodeValue || !node.nodeValue.includes('[@')) return NodeFilter.FILTER_REJECT;
           const parent = node.parentElement;
@@ -122,6 +130,7 @@
         node.parentNode.replaceChild(fragment, node);
       }
 
+      if (!citedIds.size) { note('No valid in-text citations were found. Check the citation keys; only cited sources appear in the reference list.', 'error'); return; }
       const result = engine.makeBibliography();
       if (!result || !result[1]) { note('The reference list could not be generated from the supplied records.', 'error'); return; }
       bibliography.innerHTML = result[1].join('');
