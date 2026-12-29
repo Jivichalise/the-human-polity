@@ -1,14 +1,32 @@
-
 title: "The Human Polity"
-description: "Independent research and analysis on politics, governance, society and international affairs."
+short_title: "THP"
+description: "Independent research, analysis and dialogue on politics, governance, society and international affairs."
 url: "https://jivichalise.github.io"
 baseurl: "/the-human-polity"
-
+email: ""
 markdown: kramdown
+highlighter: rouge
 permalink: /:categories/:year/:month/:day/:title/
-
 timezone: Asia/Kathmandu
-
+future: false
 collections:
   authors:
     output: true
+    permalink: /authors/:name/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: "The Human Polity"
+      section: publications
+      categories: [politics]
+  - scope:
+      path: ""
+      type: authors
+    values:
+      layout: author
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag

@@ -1,0 +1,43 @@
+THE HUMAN POLITY — REDESIGN PACKAGE
+==================================
+
+This folder contains the redesigned THP website and its no-code publishing setup.
+
+PLEASE NOTE
+-----------
+The website files are ready, but they are not yet installed in your live GitHub
+repository. Do not upload the ZIP file itself to the website.
+
+THE EASIEST WAY TO FINISH THE LIVE UPDATE
+-----------------------------------------
+Connect the GitHub integration in this ChatGPT conversation using the GitHub
+connection card. Once connected, I can apply the prepared files to the existing
+repository and check the live deployment with you.
+
+IF YOU ARE INSTALLING THE FILES YOURSELF
+----------------------------------------
+1. Extract this ZIP on your computer.
+2. Open the extracted folder. The files inside it (including index.html,
+   _config.yml, styles.css and the hidden .pages.yml) belong at the ROOT of
+   your existing the-human-polity repository.
+3. Keep the folder structure intact. Do not upload the outer ZIP or an extra
+   containing folder.
+4. Preserve your existing GitHub Pages settings and the main branch.
+5. If you are unsure how to replace the existing repository files safely,
+   stop and ask before deleting anything.
+
+PUBLISHING WITHOUT CODE
+-----------------------
+After the redesigned files are in GitHub:
+1. Open https://app.pagescms.org
+2. Sign in with GitHub and authorise Pages CMS for the repository.
+3. Open the-human-polity.
+4. Choose Publications > New publication.
+5. Fill in the fields and write or paste the article into Article content.
+6. Save. The website will rebuild from the GitHub commit.
+
+The three included articles are clearly marked illustrative samples. Replace
+or remove them before treating them as official THP publications.
+
+The public email address and social media links have not been invented. Add
+them after those accounts have been created.

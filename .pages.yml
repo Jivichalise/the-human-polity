@@ -1,0 +1,142 @@
+media:
+  - name: publication-images
+    label: Publication images
+    input: assets/images
+    output: /assets/images
+
+content:
+  - name: publications
+    label: Publications
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    create:
+      label: New publication
+    view:
+      primary: title
+      fields: [title, type, author, date, featured]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: layout
+        type: string
+        default: post
+        hidden: true
+      - name: title
+        label: Publication title
+        type: string
+        required: true
+      - name: subtitle
+        label: Subtitle
+        type: text
+      - name: author
+        label: Author or research team
+        type: string
+        default: The Human Polity
+        required: true
+      - name: date
+        label: Publication date
+        type: date
+        required: true
+      - name: type
+        label: Publication type
+        type: select
+        options:
+          values:
+            - Research Papers
+            - Policy Briefs
+            - Analytical Essays
+            - Commentary and Opinion
+            - Interviews and Conversations
+            - Reports
+        required: true
+      - name: section
+        label: Website section
+        type: select
+        default: publications
+        options:
+          values:
+            - publications
+            - analysis
+      - name: categories
+        label: Research areas
+        type: select
+        options:
+          multiple: true
+          values:
+            - democracy
+            - politics
+            - governance
+            - political-economy
+            - international-relations
+            - south-asian-politics
+      - name: excerpt
+        label: Short summary
+        type: text
+        description: A concise summary used on the homepage and publication archive.
+      - name: featured
+        label: Feature on homepage
+        type: boolean
+        default: false
+      - name: demonstration
+        label: Mark as illustrative sample
+        type: boolean
+        default: false
+      - name: hero_image
+        label: Cover image
+        type: image
+        options:
+          media: publication-images
+      - name: hero_alt
+        label: Image description
+        type: string
+      - name: hero_caption
+        label: Image caption
+        type: text
+      - name: hero_credit
+        label: Image credit
+        type: string
+      - name: references
+        label: References and bibliography
+        type: string
+        list: true
+      - name: body
+        label: Article content
+        type: rich-text
+        options:
+          media: publication-images
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+
+  - name: authors
+    label: Authors and contributors
+    type: collection
+    path: _authors
+    filename: '{primary}.md'
+    view:
+      primary: title
+      fields: [title, position, affiliation]
+    fields:
+      - name: layout
+        type: string
+        default: author
+        hidden: true
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: position
+        label: Position
+        type: string
+      - name: affiliation
+        label: Affiliation
+        type: string
+      - name: permalink
+        label: Profile URL
+        type: string
+      - name: bio
+        label: Biography
+        type: text
