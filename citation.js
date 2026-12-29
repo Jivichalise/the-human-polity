@@ -109,7 +109,7 @@
             const citation = { citationID, citationItems, properties: { noteIndex: 0 } };
             const result = engine.processCitationCluster(citation, citationHistory, []);
             const updates = result && result[1] ? result[1] : [];
-            const rendered = updates.find(update => update[0] === citationID);
+            const rendered = updates.find(update => update[2] === citationID);
             const span = document.createElement('span');
             span.className = 'citation-rendered';
             span.innerHTML = rendered ? rendered[1] : '';
