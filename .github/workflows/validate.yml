@@ -1,0 +1,31 @@
+name: Validate THP website
+
+on:
+  push:
+    branches:
+      - thp-full-build-2026-12-29
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Build Jekyll site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: .
+          destination: ./_site
+      - name: Upload build for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: thp-preview-build
+          path: ./_site
+          if-no-files-found: error
+          retention-days: 7
