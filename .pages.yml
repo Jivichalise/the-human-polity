@@ -36,7 +36,7 @@ content:
         type: reference
         options:
           collection: authors
-          value: '{basename}'
+          value: '{fields.author_key}'
           label: '{primary}'
         description: Select the contributor's profile. Create it in Authors and contributors first. For a team publication, select the THP profile.
       - name: author
@@ -220,6 +220,13 @@ content:
         label: Full name or team name
         type: string
         required: true
+      - name: author_key
+        label: Permanent author ID
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: Use lowercase letters and numbers separated by hyphens, e.g. jane-smith. Do not change this after publications have been assigned.
       - name: position
         label: Professional position or role
         type: string

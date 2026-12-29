@@ -32,7 +32,7 @@ layout: default
 {% if page.linkedin %}<a href="{{ page.linkedin }}" rel="noopener noreferrer">LinkedIn</a>{% endif %}
 </nav>
 {% endif %}
-{% assign author_posts = site.posts | where: "author_id", page.slug %}
+{% assign author_posts = site.posts | where: "author_id", page.author_key %}
 {% if author_posts.size == 0 %}{% assign author_posts = site.posts | where: "author", page.title %}{% endif %}
 {% if author_posts.size > 0 %}
 <section class="taxonomy-list author-publications"><h2 class="section-heading" style="font-size:28px;color:var(--navy)">Publications and contributions</h2>

@@ -1,6 +1,7 @@
 ---
 layout: author
 title: "The Human Polity"
+author_key: the-human-polity
 position: "Editorial & Research Team"
 affiliation: "The Human Polity"
 permalink: /authors/the-human-polity/
