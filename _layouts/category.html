@@ -14,7 +14,7 @@ layout: default
     {% endif %}
     {% for post in category_posts %}
       <article class="taxonomy-card">
-        <span class="archive-type">{{ post.type | default: "Publication" }}{% if post.demonstration %} · SAMPLE{% endif %}</span>
+        <span class="archive-type">{{ post.type | default: "Publication" }}</span>
         <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
         <div class="archive-meta">{{ post.date | date: "%d %B %Y" }} · By {{ post.author | default: "The Human Polity" }}</div>
         {% if post.excerpt %}<p>{{ post.excerpt | strip_html }}</p>{% endif %}
