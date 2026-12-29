@@ -13,23 +13,30 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="utility-bar"><div class="wrap utility-inner"><span>INDEPENDENT RESEARCH &amp; ANALYSIS</span><span>NEPAL <i>·</i> SOUTH ASIA <i>·</i> THE WORLD</span></div></div>
+  <div class="utility-bar">
+    <div class="wrap utility-inner">
+      <span>INDEPENDENT RESEARCH &amp; ANALYSIS</span>
+      <span>NEPAL <i>·</i> SOUTH ASIA <i>·</i> THE WORLD</span>
+    </div>
+  </div>
+
   <header class="header">
     <div class="wrap nav-row">
       <a class="identity" href="#home" aria-label="The Human Polity home">
         <img src="assets/favicon.svg" alt="" class="identity-mark">
         <span class="identity-name">THE HUMAN<br>POLITY</span>
       </a>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navigation">
+        <span></span><span></span>
+      </button>
       <nav id="navigation" class="navigation" aria-label="Main navigation">
-  <a href="./">Home</a>
-  <a href="./about/">About</a>
-  <a href="./publications/">Publications</a>
-  <a href="./analysis/">Analysis</a>
-  <a href="/the-human-polity/research/">Research fields</a>
-  <a href="./#contact" class="nav-cta">Get in touch <b>↗</b></a>
-</nav>
-
+        <a href="./">Home</a>
+        <a href="./about/">About</a>
+        <a href="./publications/">Publications</a>
+        <a href="./analysis/">Analysis</a>
+        <a href="{{ '/research/' | relative_url }}">Research fields</a>
+        <a href="./#contact" class="nav-cta">Get in touch <b>↗</b></a>
+      </nav>
     </div>
   </header>
 
@@ -40,12 +47,18 @@
           <div class="eyebrow light"><span></span> AN INDEPENDENT INTELLECTUAL PLATFORM</div>
           <h1>Understanding<br>the <em>political</em> world.</h1>
           <p class="hero-lede">A space for serious inquiry into politics, power, society and international affairs — grounded in evidence, open to ideas and attentive to the forces shaping our collective life.</p>
-          <div class="hero-links"><a class="button button-gold" href="#fields">Explore our work <span>↗</span></a><a class="underlink" href="#about">Discover THP <span>→</span></a></div>
+          <div class="hero-links">
+            <a class="button button-gold" href="#latest">Explore our work <span>↗</span></a>
+            <a class="underlink" href="#about">Discover THP <span>→</span></a>
+          </div>
           <div class="hero-index"><span>01</span><span>IDEAS THAT HELP EXPLAIN OUR WORLD</span></div>
         </div>
         <div class="hero-visual" role="img" aria-label="Abstract architectural columns and light">
           <div class="visual-shade"></div>
-          <div class="visual-caption"><span>THE HUMAN POLITY</span><span>POLITICS IS THE STUDY OF OUR COLLECTIVE LIFE.</span></div>
+          <div class="visual-caption">
+            <span>THE HUMAN POLITY</span>
+            <span>POLITICS IS THE STUDY OF OUR COLLECTIVE LIFE.</span>
+          </div>
         </div>
       </div>
     </section>
@@ -59,84 +72,144 @@
       </div>
     </section>
 
+    <section class="latest-section" id="latest">
+      <div class="wrap">
+        <div class="section-head latest-head">
+          <div>
+            <div class="eyebrow"><span></span> IDEAS, RESEARCH &amp; ANALYSIS</div>
+            <h2>From the journal</h2>
+          </div>
+          <a class="underlink dark-link" href="{{ '/publications/' | relative_url }}">Explore all publications <span>→</span></a>
+        </div>
+
+        {% assign latest_posts = site.posts | sort: "date" | reverse %}
+        {% if latest_posts.size > 0 %}
+          <div class="latest-grid">
+            {% for post in latest_posts limit:3 %}
+              <article class="latest-card">
+                <div class="latest-meta">
+                  <span>{{ post.type | default: "Publication" }}</span>
+                  <span>{{ post.date | date: "%d %b %Y" }}</span>
+                </div>
+                <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                {% if post.excerpt %}
+                  <p>{{ post.excerpt | strip_html | truncate: 155 }}</p>
+                {% endif %}
+                <a class="latest-read" href="{{ post.url | relative_url }}">Read publication <span>↗</span></a>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="latest-empty">
+            <p>Our first research and analysis will appear here.</p>
+            <a class="underlink dark-link" href="{{ '/about/' | relative_url }}">Learn about our approach <span>→</span></a>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+
     <section class="fields-section" id="fields">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="eyebrow"><span></span> THE QUESTIONS WE EXPLORE</div><h2>Fields of inquiry</h2></div>
+          <div>
+            <div class="eyebrow"><span></span> THE QUESTIONS WE EXPLORE</div>
+            <h2>Fields of inquiry</h2>
+          </div>
           <p>Understanding political life means looking across disciplines, institutions, borders and intellectual traditions.</p>
         </div>
-        
-<div class="field-grid">
 
-  <a class="field-card" href="/the-human-polity/categories/democracy/">
-    <span class="field-number">01 / DEMOCRACY</span>
-    <h3>Democracy &amp;<br>Democratic Institutions</h3>
-    <p>Democratic institutions, elections, representation, accountability, political participation and democratic change.</p>
-    <span class="field-arrow">↗</span>
-  </a>
+        <div class="field-grid">
+          <a class="field-card" href="{{ '/categories/democracy/' | relative_url }}">
+            <span class="field-number">01 / DEMOCRACY</span>
+            <h3>Democracy &amp;<br>Democratic Institutions</h3>
+            <p>Democratic institutions, elections, representation, accountability, political participation and democratic change.</p>
+            <span class="field-arrow">↗</span>
+          </a>
 
-  <a class="field-card" href=/the-human-polity/categories/politics/>
-    <span class="field-number">02 / POLITICS</span>
-    <h3>Politics &amp;<br>Political Systems</h3>
-    <p>Political power, parties, political systems, institutions, political behaviour and contemporary political developments.</p>
-    <span class="field-arrow">↗</span>
-  </a>
+          <a class="field-card" href="{{ '/categories/politics/' | relative_url }}">
+            <span class="field-number">02 / POLITICS</span>
+            <h3>Politics &amp;<br>Political Systems</h3>
+            <p>Political power, parties, political systems, institutions, political behaviour and contemporary political developments.</p>
+            <span class="field-arrow">↗</span>
+          </a>
 
-  <a class="field-card" href=/the-human-polity/categories/governance/>
-    <span class="field-number">03 / GOVERNANCE</span>
-    <h3>Governance &amp;<br>Public Policy</h3>
-    <p>Public institutions, state capacity, public administration, policy processes and accountability.</p>
-    <span class="field-arrow">↗</span>
-  </a>
+          <a class="field-card" href="{{ '/categories/governance/' | relative_url }}">
+            <span class="field-number">03 / GOVERNANCE</span>
+            <h3>Governance &amp;<br>Public Policy</h3>
+            <p>Public institutions, state capacity, public administration, policy processes and accountability.</p>
+            <span class="field-arrow">↗</span>
+          </a>
 
-  <a class="field-card" href=/the-human-polity/categories/political-economy/>
-    <span class="field-number">04 / ECONOMY</span>
-    <h3>Political<br>Economy</h3>
-    <p>Development, inequality, markets, labour, institutions and the political dimensions of economic change.</p>
-    <span class="field-arrow">↗</span>
-  </a>
+          <a class="field-card" href="{{ '/categories/political-economy/' | relative_url }}">
+            <span class="field-number">04 / ECONOMY</span>
+            <h3>Political<br>Economy</h3>
+            <p>Development, inequality, markets, labour, institutions and the political dimensions of economic change.</p>
+            <span class="field-arrow">↗</span>
+          </a>
 
-  <a class="field-card" href=/the-human-polity/categories/international-relations/>
-    <span class="field-number">05 / INTERNATIONAL</span>
-    <h3>International Relations<br>&amp; Geopolitics</h3>
-    <p>Foreign policy, diplomacy, international institutions, global governance, strategic affairs and geopolitical change.</p>
-    <span class="field-arrow">↗</span>
-  </a>
+          <a class="field-card" href="{{ '/categories/international-relations/' | relative_url }}">
+            <span class="field-number">05 / INTERNATIONAL</span>
+            <h3>International Relations<br>&amp; Geopolitics</h3>
+            <p>Foreign policy, diplomacy, international institutions, global governance, strategic affairs and geopolitical change.</p>
+            <span class="field-arrow">↗</span>
+          </a>
 
-  <a class="field-card" href=/the-human-polity/categories/south-asian-politics/>
-    <span class="field-number">06 / SOUTH ASIA</span>
-    <h3>South Asian<br>Politics &amp; Society</h3>
-    <p>Regional politics, social transformation, identity, development, institutions and interstate relations.</p>
-    <span class="field-arrow">↗</span>
-  </a>
+          <a class="field-card" href="{{ '/categories/south-asian-politics/' | relative_url }}">
+            <span class="field-number">06 / SOUTH ASIA</span>
+            <h3>South Asian<br>Politics &amp; Society</h3>
+            <p>Regional politics, social transformation, identity, development, institutions and interstate relations.</p>
+            <span class="field-arrow">↗</span>
+          </a>
+        </div>
 
-</div>
-
-<div class="field-card field-quote" style="border-left:1px solid #D5CCBC; margin-top:24px;">
-  <span class="quote-mark">“</span>
-  <p>Go beyond what happened. Examine why it happened, how it matters and what follows.</p>
-  <span class="quote-rule"></span>
-</div>
-
+        <div class="field-card field-quote" style="border-left:1px solid #D5CCBC; margin-top:24px;">
+          <span class="quote-mark">“</span>
+          <p>Go beyond what happened. Examine why it happened, how it matters and what follows.</p>
+          <span class="quote-rule"></span>
+        </div>
       </div>
     </section>
 
     <section class="approach" id="approach">
       <div class="wrap approach-grid">
-        <div><div class="eyebrow light"><span></span> OUR COMMITMENT</div><h2>Independent thought.<br><em>Careful understanding.</em></h2></div>
+        <div>
+          <div class="eyebrow light"><span></span> OUR COMMITMENT</div>
+          <h2>Independent thought.<br><em>Careful understanding.</em></h2>
+        </div>
         <div class="approach-copy">
           <p>THP aims to make complex political questions more intelligible through research, analysis and the considered exchange of ideas.</p>
-          <div class="principle"><span>01</span><div><h3>Intellectual independence</h3><p>We approach questions with curiosity and independence of judgement.</p></div></div>
-          <div class="principle"><span>02</span><div><h3>Evidence and transparency</h3><p>We value clear reasoning, credible sources and honest treatment of uncertainty.</p></div></div>
-          <div class="principle"><span>03</span><div><h3>Pluralism and open inquiry</h3><p>We make room for competing perspectives and rigorous disagreement.</p></div></div>
+          <div class="principle">
+            <span>01</span>
+            <div><h3>Intellectual independence</h3><p>We approach questions with curiosity and independence of judgement.</p></div>
+          </div>
+          <div class="principle">
+            <span>02</span>
+            <div><h3>Evidence and transparency</h3><p>We value clear reasoning, credible sources and honest treatment of uncertainty.</p></div>
+          </div>
+          <div class="principle">
+            <span>03</span>
+            <div><h3>Pluralism and open inquiry</h3><p>We make room for competing perspectives and rigorous disagreement.</p></div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="work-band">
       <div class="wrap work-grid">
-        <div><div class="eyebrow"><span></span> BEYOND COMMENTARY</div><h2>Research that<br>clarifies the <em>complex.</em></h2></div>
-        <div><p>Alongside public-facing ideas and analysis, The Human Polity can undertake focused research and analytical work for institutions, researchers and organisations.</p><ul><li>Background and policy research</li><li>Country and regional analysis</li><li>Literature reviews and research reports</li><li>Political and institutional analysis</li></ul><a class="underlink dark-link" href="#contact">Discuss a research enquiry <span>→</span></a></div>
+        <div>
+          <div class="eyebrow"><span></span> BEYOND COMMENTARY</div>
+          <h2>Research that<br>clarifies the <em>complex.</em></h2>
+        </div>
+        <div>
+          <p>Alongside public-facing ideas and analysis, The Human Polity can undertake focused research and analytical work for institutions, researchers and organisations.</p>
+          <ul>
+            <li>Background and policy research</li>
+            <li>Country and regional analysis</li>
+            <li>Literature reviews and research reports</li>
+            <li>Political and institutional analysis</li>
+          </ul>
+          <a class="underlink dark-link" href="#contact">Discuss a research enquiry <span>→</span></a>
+        </div>
       </div>
     </section>
 
@@ -151,13 +224,33 @@
 
   <footer id="contact">
     <div class="wrap footer-grid">
-      <div class="footer-about"><a class="identity footer-identity" href="#home"><img src="assets/favicon.svg" alt="" class="identity-mark"><span class="identity-name">THE HUMAN<br>POLITY</span></a><p>Independent research<br>&amp; analysis.</p><span class="footer-region">NEPAL · SOUTH ASIA · THE WORLD</span></div>
-      <div class="footer-col"><h2>EXPLORE</h2><a href="#about">About THP</a><a href="#fields">Research fields</a><a href="#approach">Our approach</a></div>
-      <div class="footer-col"><h2>CONNECT</h2><a href="mailto:contact@thehumanpolity.org?subject=Enquiry%20for%20The%20Human%20Polity">Email THP</a><a href="mailto:contact@thehumanpolity.org?subject=Research%20enquiry">Research enquiries</a></div>
+      <div class="footer-about">
+        <a class="identity footer-identity" href="#home">
+          <img src="assets/favicon.svg" alt="" class="identity-mark">
+          <span class="identity-name">THE HUMAN<br>POLITY</span>
+        </a>
+        <p>Independent research<br>&amp; analysis.</p>
+        <span class="footer-region">NEPAL · SOUTH ASIA · THE WORLD</span>
+      </div>
+      <div class="footer-col">
+        <h2>EXPLORE</h2>
+        <a href="#about">About THP</a>
+        <a href="#fields">Research fields</a>
+        <a href="#approach">Our approach</a>
+      </div>
+      <div class="footer-col">
+        <h2>CONNECT</h2>
+        <a href="mailto:contact@thehumanpolity.org?subject=Enquiry%20for%20The%20Human%20Polity">Email THP</a>
+        <a href="mailto:contact@thehumanpolity.org?subject=Research%20enquiry">Research enquiries</a>
+      </div>
       <div class="footer-note"><p>Ideas.<br>Analysis.<br>Dialogue.</p></div>
     </div>
-    <div class="wrap footer-bottom"><span>© <span id="year"></span> THE HUMAN POLITY</span><span>INDEPENDENT <i>·</i> EVIDENCE-LED <i>·</i> OPEN</span></div>
+    <div class="wrap footer-bottom">
+      <span>© <span id="year"></span> THE HUMAN POLITY</span>
+      <span>INDEPENDENT <i>·</i> EVIDENCE-LED <i>·</i> OPEN</span>
+    </div>
   </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
