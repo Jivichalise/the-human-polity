@@ -1,0 +1,5 @@
+THE HUMAN POLITY — WEBSITE REDESIGN PREVIEW
+
+This branch contains the redesigned website package for review. It is a preview only; the live main branch has not been changed.
+
+The sample articles are demonstration content and should not be treated as published research.
