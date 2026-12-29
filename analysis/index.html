@@ -18,7 +18,7 @@ permalink: /analysis/
         <article class="archive-item">
           <div class="archive-date">{{ post.date | date: "%d %B %Y" }}</div>
           <div>
-            <span class="archive-type">{{ post.type | default: "Analysis" }}{% if post.demonstration %} · SAMPLE{% endif %}</span>
+            <span class="archive-type">{{ post.type | default: "Analysis" }}</span>
             <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
             {% if post.excerpt %}<p>{{ post.excerpt | strip_html }}</p>{% endif %}
             <div class="archive-meta"><span>By {{ post.author | default: "The Human Polity" }}</span></div>
