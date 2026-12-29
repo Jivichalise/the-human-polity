@@ -10,21 +10,24 @@ permalink: /analysis/
     <p class="page-intro">Analytical essays and informed commentary exploring the ideas, institutions and interests behind political developments.</p>
   </header>
   <div class="archive-list" style="margin-top:28px">
-    {% assign articles = site.posts | where_exp: "post", "post.section == 'analysis' or post.type == 'Analytical Essays' or post.type == 'Commentary and Opinion'" %}
-    {% if articles.size > 0 %}
-      {% for post in articles %}
-      <article class="archive-item">
-        <div class="archive-date">{{ post.date | date: "%d %B %Y" }}</div>
-        <div>
-          <span class="archive-type">{{ post.type | default: "Analysis" }}{% if post.demonstration %} · SAMPLE{% endif %}</span>
-          <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-          {% if post.excerpt %}<p>{{ post.excerpt | strip_html }}</p>{% endif %}
-          <div class="archive-meta"><span>By {{ post.author | default: "The Human Polity" }}</span></div>
-          <a class="archive-read" href="{{ post.url | relative_url }}">READ ANALYSIS <span>↗</span></a>
-        </div>
-      </article>
-      {% endfor %}
-    {% else %}
+    {% assign articles = site.posts %}
+    {% assign analysis_count = 0 %}
+    {% for post in articles %}
+      {% if post.section == 'analysis' or post.type == 'Analytical Essays' or post.type == 'Commentary and Opinion' %}
+        {% assign analysis_count = analysis_count | plus: 1 %}
+        <article class="archive-item">
+          <div class="archive-date">{{ post.date | date: "%d %B %Y" }}</div>
+          <div>
+            <span class="archive-type">{{ post.type | default: "Analysis" }}{% if post.demonstration %} · SAMPLE{% endif %}</span>
+            <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+            {% if post.excerpt %}<p>{{ post.excerpt | strip_html }}</p>{% endif %}
+            <div class="archive-meta"><span>By {{ post.author | default: "The Human Polity" }}</span></div>
+            <a class="archive-read" href="{{ post.url | relative_url }}">READ ANALYSIS <span>↗</span></a>
+          </div>
+        </article>
+      {% endif %}
+    {% endfor %}
+    {% if analysis_count == 0 %}
       <div class="empty-publications"><p>Our analysis and commentary will appear here as the editorial programme develops.</p><a class="text-link" href="{{ '/publications/' | relative_url }}">Explore all publication types <span>→</span></a></div>
     {% endif %}
   </div>
