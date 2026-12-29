@@ -78,7 +78,7 @@ Before publication, check the page using a keyboard only (Tab, Shift+Tab, Enter,
 
 ## Author identities and bylines
 
-Create each contributor under **Authors and contributors** before assigning them to an article. The article editor's **Author profile** field selects the central profile. Do not create duplicate author records for the same person.
+Create each contributor under **Authors and contributors** before assigning them to an article. Give each profile a permanent **Author ID** using lowercase letters and hyphens (for example, `jane-smith`); never change it after publications are assigned. The article editor's **Author profile** field selects the central profile. Do not create duplicate author records for the same person.
 
 Complete only the details that are accurate and appropriate:
 - Portrait and factual portrait description.

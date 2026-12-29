@@ -3,7 +3,8 @@ layout: post
 title: "Democracy Is More Than an Election"
 subtitle: "A short illustrative essay on institutions, accountability and the everyday practice of democratic politics"
 date: 2026-12-29
-author: "Editorial Design Preview"
+author: "The Human Polity"
+author_id: the-human-polity
 type: "Analytical Essays"
 categories: [democracy, politics]
 section: ideas
