@@ -60,6 +60,8 @@ content:
           values:
             - publications
             - analysis
+            - world-affairs
+            - ideas
       - name: categories
         label: Research areas
         type: select

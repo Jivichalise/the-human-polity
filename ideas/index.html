@@ -1,0 +1,28 @@
+---
+layout: default
+title: Ideas
+permalink: /ideas/
+---
+<section class="listing-shell">
+  <header class="listing-intro">
+    <div class="page-kicker">THE HUMAN POLITY / IDEAS</div>
+    <h1 class="page-title">The ideas through<br>which we understand politics.</h1>
+    <p class="page-intro">Essays on political thought, concepts, arguments and the intellectual traditions that shape public life.</p>
+  </header>
+  <div class="archive-list" style="margin-top:28px">
+    {% assign ideas_count = 0 %}
+    {% for post in site.posts %}
+      {% if post.section == 'ideas' or post.type == 'Analytical Essays' %}
+        {% assign ideas_count = ideas_count | plus: 1 %}
+        <article class="archive-item">
+          <div class="archive-date">{{ post.date | date: "%d %B %Y" }}</div>
+          <div><span class="archive-type">{{ post.type | default: "Essay" }}</span><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+          {% if post.excerpt %}<p>{{ post.excerpt | strip_html }}</p>{% endif %}
+          <div class="archive-meta"><span>By {{ post.author | default: "The Human Polity" }}</span></div>
+          <a class="archive-read" href="{{ post.url | relative_url }}">READ ESSAY <span>↗</span></a></div>
+        </article>
+      {% endif %}
+    {% endfor %}
+    {% if ideas_count == 0 %}<div class="empty-publications"><p>Our essays on political ideas and concepts will appear here as the editorial programme develops.</p><a class="text-link" href="{{ '/publications/' | relative_url }}">Explore publication formats <span>→</span></a></div>{% endif %}
+  </div>
+</section>

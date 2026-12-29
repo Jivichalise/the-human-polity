@@ -1,0 +1,32 @@
+---
+layout: default
+title: World Affairs
+permalink: /world-affairs/
+---
+<section class="listing-shell">
+  <header class="listing-intro">
+    <div class="page-kicker">THE HUMAN POLITY / WORLD AFFAIRS</div>
+    <h1 class="page-title">The world beyond<br>the headlines.</h1>
+    <p class="page-intro">Foreign policy, diplomacy, geopolitics and international institutions examined through political, historical and regional context.</p>
+  </header>
+  <div class="archive-list" style="margin-top:28px">
+    {% assign world_count = 0 %}
+    {% for post in site.posts %}
+      {% assign is_world = false %}
+      {% if post.section == 'world-affairs' or post.categories contains 'international-relations' %}
+        {% assign is_world = true %}
+      {% endif %}
+      {% if is_world %}
+        {% assign world_count = world_count | plus: 1 %}
+        <article class="archive-item">
+          <div class="archive-date">{{ post.date | date: "%d %B %Y" }}</div>
+          <div><span class="archive-type">{{ post.type | default: "World Affairs" }}</span><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+          {% if post.excerpt %}<p>{{ post.excerpt | strip_html }}</p>{% endif %}
+          <div class="archive-meta"><span>By {{ post.author | default: "The Human Polity" }}</span></div>
+          <a class="archive-read" href="{{ post.url | relative_url }}">READ ANALYSIS <span>↗</span></a></div>
+        </article>
+      {% endif %}
+    {% endfor %}
+    {% if world_count == 0 %}<div class="empty-publications"><p>World affairs coverage will appear here as THP publishes work on diplomacy, foreign policy and international developments.</p><a class="text-link" href="{{ '/research/' | relative_url }}">Explore our research areas <span>→</span></a></div>{% endif %}
+  </div>
+</section>
