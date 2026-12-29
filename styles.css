@@ -81,3 +81,9 @@
  .filter-chip.is-active{border:2px solid ButtonText}
  .skip-link:focus{outline:2px solid Highlight}
 }
+
+/* Clearly labelled temporary editorial design demonstration */
+.demo-notice{max-width:800px;margin:0 auto 34px;padding:15px 18px;border:1px solid #b49a70;background:#f0ece3;color:#263944;display:flex;flex-direction:column;gap:5px}
+.demo-notice strong{font:700 9px/1.5 var(--sans);letter-spacing:1.5px;color:#72552e}
+.demo-notice span{font:12px/1.7 var(--sans)}
+@media(max-width:700px){.demo-notice{margin-bottom:26px;padding:13px 14px}}
