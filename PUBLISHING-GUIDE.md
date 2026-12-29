@@ -74,3 +74,33 @@ The example URL and wording above are placeholders, not a real source or credit.
 ## Accessibility and mobile checklist
 
 Before publication, check the page using a keyboard only (Tab, Shift+Tab, Enter, Space and Escape), confirm a visible focus indicator, test the skip link and mobile menu, and verify that search results announce the number of matches. Check the page at narrow mobile widths and browser zoom of 200%; headings, captions, references and links must remain readable without horizontal scrolling. Use meaningful heading order, descriptive link text, sufficient colour contrast, and alt text for informative images. Respect reduced-motion preferences. Automated checks are useful but do not replace a keyboard and screen-reader review.
+
+
+## Author identities and bylines
+
+Create each contributor under **Authors and contributors** before assigning them to an article. The article editor's **Author profile** field selects the central profile. Do not create duplicate author records for the same person.
+
+Complete only the details that are accurate and appropriate:
+- Portrait and factual portrait description.
+- Professional position and institutional affiliation, where applicable.
+- Short biography for compact bylines.
+- Commentary biography for opinion and public-facing writing.
+- Academic biography, research interests, qualifications and verified ORCID / Google Scholar links for research authors.
+
+The article page automatically uses an academic author panel for Research Papers, Policy Briefs and Reports. Commentary, opinion and other editorial formats use a shorter public-facing author panel. The full profile page brings the contributor's information and THP publications together. Never invent a title, affiliation, degree, ORCID or institutional connection.
+
+## APA 7 citations for research papers
+
+For new research papers, add each source under **Research sources (APA 7)** in the publication editor. Enter a unique citation key (for example, `smith-2024`), select the source type, add the author name(s), title, publication details and date, and provide a DOI or URL where available.
+
+In the article text, cite the source using `[@smith-2024]`. For multiple sources in one citation use `[@smith-2024; @jones-2022]`. Page locators are supported, for example `[@smith-2024, p. 24]`. The website uses the APA CSL style to render in-text citations and the reference list. The reference list is generated from the same source records, reducing mismatches between citations and bibliography.
+
+Important editorial checks:
+- Citation keys must be unique and match exactly.
+- Check every author name, publication date, title, DOI, page range and URL against the original source.
+- Add every source cited in the text to the structured source list; remove unused sources.
+- Review the rendered citations and bibliography before publication. The tool formats metadata; it cannot verify that a source exists, that a quotation is accurate, or that a claim is supported.
+- APA rules have exceptions and source-specific details. The author and editor remain responsible for final APA 7 compliance.
+- The citation processor and APA style file load from public CDNs, so automated formatting requires an internet connection in the reader's browser. If those files fail to load, the article displays a clear notice rather than silently presenting an incorrect reference list.
+
+For Commentary and Opinion, use source links and concise attribution where appropriate. Apply formal APA 7 where the editorial or research method requires it; the system does not force a research-paper bibliography onto every article.

@@ -31,11 +31,18 @@ content:
       - name: subtitle
         label: Subtitle
         type: text
+      - name: author_id
+        label: Author profile
+        type: reference
+        options:
+          collection: authors
+          value: '{basename}'
+          label: '{primary}'
+        description: Select the contributor's profile. Create it in Authors and contributors first. For a team publication, select the THP profile.
       - name: author
-        label: Author or research team
+        label: Byline override (only if no profile applies)
         type: string
-        default: The Human Polity
-        required: true
+        description: Optional fallback for guest contributors without a THP author profile.
       - name: date
         label: Publication date
         type: date
@@ -107,10 +114,86 @@ content:
         label: Image licence
         type: string
         description: State the verified licence or permission basis (for example, CC BY 4.0 or permission granted).
+      - name: citation_sources
+        label: Research sources (APA 7)
+        type: object
+        list: true
+        description: Add one structured record for each source cited in the text. Use its unique short ID in the article as [@source-id]. For grouped citations use [@source-one; @source-two].
+        fields:
+          - name: id
+            label: Citation key
+            type: string
+            required: true
+            description: Short unique key using lowercase letters, numbers and hyphens, e.g. smith-2024.
+          - name: type
+            label: Source type
+            type: select
+            options:
+              values:
+                - article-journal
+                - book
+                - chapter
+                - report
+                - webpage
+                - article-newspaper
+                - paper-conference
+            required: true
+          - name: author
+            label: Authors
+            type: object
+            list: true
+            fields:
+              - name: family
+                label: Family name
+                type: string
+                required: true
+              - name: given
+                label: Given name or initials
+                type: string
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: container_title
+            label: Journal, book, newspaper or website
+            type: string
+          - name: publisher
+            label: Publisher or institution
+            type: string
+          - name: issued
+            label: Publication date
+            type: object
+            fields:
+              - name: year
+                label: Year
+                type: number
+              - name: month
+                label: Month (optional)
+                type: number
+              - name: day
+                label: Day (optional)
+                type: number
+          - name: volume
+            label: Volume
+            type: string
+          - name: issue
+            label: Issue
+            type: string
+          - name: page
+            label: Page range
+            type: string
+          - name: DOI
+            label: DOI
+            type: string
+            description: Enter the DOI identifier, e.g. 10.1234/example. Do not enter a made-up DOI.
+          - name: URL
+            label: URL
+            type: string
       - name: references
-        label: References and bibliography
+        label: Legacy manually formatted references (optional)
         type: string
         list: true
+        description: Retained for older articles only. New research papers should use structured APA 7 sources above.
       - name: body
         label: Article content
         type: rich-text
@@ -134,18 +217,54 @@ content:
         default: author
         hidden: true
       - name: title
-        label: Name
+        label: Full name or team name
         type: string
         required: true
       - name: position
-        label: Position
+        label: Professional position or role
         type: string
       - name: affiliation
-        label: Affiliation
+        label: Institutional affiliation
         type: string
+      - name: photo
+        label: Author portrait
+        type: image
+      - name: photo_alt
+        label: Portrait description
+        type: string
+        description: Brief factual description of the portrait.
+      - name: short_bio
+        label: Short biography
+        type: text
+        description: One or two sentences for compact bylines.
+      - name: public_bio
+        label: Commentary biography
+        type: text
+        description: Professional background and public-facing areas of interest.
+      - name: academic_bio
+        label: Academic biography
+        type: text
+        description: Qualifications, academic position, research experience and relevant scholarly background. Do not claim credentials that cannot be verified.
+      - name: research_interests
+        label: Research interests
+        type: string
+        list: true
+      - name: credentials
+        label: Selected qualifications
+        type: string
+        list: true
       - name: permalink
         label: Profile URL
         type: string
-      - name: bio
-        label: Biography
-        type: text
+      - name: website
+        label: Personal or institutional website
+        type: string
+      - name: orcid
+        label: ORCID URL
+        type: string
+      - name: scholar
+        label: Google Scholar URL
+        type: string
+      - name: linkedin
+        label: LinkedIn URL
+        type: string

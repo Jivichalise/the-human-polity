@@ -1,34 +1,44 @@
 ---
 layout: default
 ---
-<article class="page-shell">
-  <header class="listing-intro">
-    <div class="page-kicker">THE HUMAN POLITY / CONTRIBUTOR</div>
-    <h1 class="page-title">{{ page.title }}</h1>
-    {% if page.position %}<p class="page-intro">{{ page.position }}</p>{% endif %}
-    {% if page.affiliation %}<p class="archive-meta">{{ page.affiliation }}</p>{% endif %}
-  </header>
-  {% if page.bio %}
-    <div class="prose" style="padding-top:32px">{{ page.bio | markdownify }}</div>
-  {% endif %}
-  {% if page.website or page.orcid or page.scholar %}
-    <div class="archive-meta" style="margin-top:24px">
-      {% if page.website %}<a href="{{ page.website }}">Website</a>{% endif %}
-      {% if page.orcid %}<a href="{{ page.orcid }}">ORCID</a>{% endif %}
-      {% if page.scholar %}<a href="{{ page.scholar }}">Google Scholar</a>{% endif %}
-    </div>
-  {% endif %}
-  {% assign author_posts = site.posts | where: "author", page.title %}
-  {% if author_posts.size > 0 %}
-    <section class="taxonomy-list">
-      <h2 class="section-heading" style="font-size:28px;color:var(--navy)">Selected publications</h2>
-      {% for post in author_posts %}
-        <article class="taxonomy-card">
-          <span class="archive-type">{{ post.type | default: "Publication" }}</span>
-          <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-          <div class="archive-meta">{{ post.date | date: "%d %B %Y" }}</div>
-        </article>
-      {% endfor %}
-    </section>
-  {% endif %}
+<article class="page-shell author-profile-page">
+<header class="author-profile-header">
+{% if page.photo %}<img class="author-profile-photo" src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt | default: page.title | escape }}">{% endif %}
+<div class="author-profile-heading">
+<div class="page-kicker">THE HUMAN POLITY / CONTRIBUTOR</div>
+<h1 class="page-title">{{ page.title }}</h1>
+{% if page.position %}<p class="page-intro">{{ page.position }}</p>{% endif %}
+{% if page.affiliation %}<p class="author-profile-affiliation">{{ page.affiliation }}</p>{% endif %}
+</div>
+</header>
+{% if page.short_bio %}<p class="author-profile-summary">{{ page.short_bio }}</p>{% endif %}
+{% if page.public_bio or page.bio %}
+<section class="author-profile-section"><h2>Profile</h2><div class="prose">{{ page.public_bio | default: page.bio | markdownify }}</div></section>
+{% endif %}
+{% if page.academic_bio %}
+<section class="author-profile-section"><h2>Academic background</h2><div class="prose">{{ page.academic_bio | markdownify }}</div></section>
+{% endif %}
+{% if page.research_interests.size > 0 %}
+<section class="author-profile-section"><h2>Research interests</h2><div class="author-interest-list">{% for interest in page.research_interests %}<span>{{ interest }}</span>{% endfor %}</div></section>
+{% endif %}
+{% if page.credentials.size > 0 %}
+<section class="author-profile-section"><h2>Selected qualifications</h2><ul class="author-credentials">{% for credential in page.credentials %}<li>{{ credential }}</li>{% endfor %}</ul></section>
+{% endif %}
+{% if page.website or page.orcid or page.scholar or page.linkedin %}
+<nav class="author-profile-links" aria-label="Author links">
+{% if page.website %}<a href="{{ page.website }}" rel="noopener noreferrer">Website</a>{% endif %}
+{% if page.orcid %}<a href="{{ page.orcid }}" rel="noopener noreferrer">ORCID</a>{% endif %}
+{% if page.scholar %}<a href="{{ page.scholar }}" rel="noopener noreferrer">Google Scholar</a>{% endif %}
+{% if page.linkedin %}<a href="{{ page.linkedin }}" rel="noopener noreferrer">LinkedIn</a>{% endif %}
+</nav>
+{% endif %}
+{% assign author_posts = site.posts | where: "author_id", page.slug %}
+{% if author_posts.size == 0 %}{% assign author_posts = site.posts | where: "author", page.title %}{% endif %}
+{% if author_posts.size > 0 %}
+<section class="taxonomy-list author-publications"><h2 class="section-heading" style="font-size:28px;color:var(--navy)">Publications and contributions</h2>
+{% for post in author_posts %}
+<article class="taxonomy-card"><span class="archive-type">{{ post.type | default: "Publication" }}</span><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><div class="archive-meta">{{ post.date | date: "%d %B %Y" }}</div></article>
+{% endfor %}
+</section>
+{% endif %}
 </article>

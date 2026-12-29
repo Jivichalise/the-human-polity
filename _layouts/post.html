@@ -1,12 +1,50 @@
 ---
 layout: default
 ---
-<article class="article-shell"><header class="article-header">
+{% assign author_profile = site.authors | where: "slug", page.author_id | first %}
+{% assign author_name = author_profile.title | default: page.author | default: "The Human Polity" %}
+{% assign academic_publication = false %}
+{% if page.type == "Research Papers" or page.type == "Policy Briefs" or page.type == "Reports" %}{% assign academic_publication = true %}{% endif %}
+<article class="article-shell{% if academic_publication %} article-academic{% else %} article-editorial{% endif %}">
+<header class="article-header">
 <div class="article-type">{{ page.type | default: "PUBLICATION" }}{% if page.categories.size > 0 %} <span>·</span> {{ page.categories | join: " · " | replace: "-", " " }}{% endif %}</div>
 <h1 class="article-title">{{ page.title }}</h1>{% if page.subtitle or page.excerpt %}<p class="article-subtitle">{{ page.subtitle | default: page.excerpt }}</p>{% endif %}
-<div class="article-meta"><span>By {{ page.author | default: "The Human Polity" }}</span><span>{{ page.date | date: "%d %B %Y" }}</span>{% assign words = content | number_of_words %}{% assign minutes = words | divided_by: 200.0 | ceil %}<span>{{ minutes }} min read</span></div><div class="article-rule"></div></header>
+<div class="article-meta"><span>By {% if author_profile %}<a href="{{ author_profile.url | relative_url }}">{{ author_name }}</a>{% else %}{{ author_name }}{% endif %}</span><span>{{ page.date | date: "%d %B %Y" }}</span>{% assign words = content | number_of_words %}{% assign minutes = words | divided_by: 200.0 | ceil %}<span>{{ minutes }} min read</span></div><div class="article-rule"></div>
+</header>
 {% if page.demo %}<aside class="demo-notice" role="note"><strong>DESIGN DEMONSTRATION</strong><span>This illustrative text is here to show the article layout. It is not an official THP publication or research finding.</span></aside>{% endif %}
 {% if page.hero_image %}<figure class="article-hero"><img src="{{ page.hero_image | relative_url }}" alt="{{ page.hero_alt | escape }}">{% if page.hero_caption or page.hero_credit %}<figcaption>{% if page.hero_caption %}{{ page.hero_caption }}{% endif %}{% if page.hero_credit %}{% if page.hero_caption %} {% endif %}<span class="image-credit">Image: {{ page.hero_credit }}{% if page.hero_credit_url %}, <a href="{{ page.hero_credit_url }}" rel="noopener noreferrer">source</a>{% endif %}{% if page.hero_license %} · {{ page.hero_license }}{% endif %}</span>{% endif %}</figcaption>{% endif %}</figure>{% endif %}
+{% if author_profile %}
+<section class="article-author-card{% if academic_publication %} author-card-academic{% else %} author-card-editorial{% endif %}" aria-label="About the author">
+{% if author_profile.photo %}<img class="author-card-photo" src="{{ author_profile.photo | relative_url }}" alt="{{ author_profile.photo_alt | default: author_name | escape }}">{% endif %}
+<div class="author-card-content">
+<span class="author-card-kicker">{% if academic_publication %}AUTHOR / RESEARCHER{% else %}ABOUT THE AUTHOR{% endif %}</span>
+<h2><a href="{{ author_profile.url | relative_url }}">{{ author_name }}</a></h2>
+{% if academic_publication %}
+{% if author_profile.position %}<p class="author-card-position">{{ author_profile.position }}</p>{% endif %}
+{% if author_profile.affiliation %}<p class="author-card-affiliation">{{ author_profile.affiliation }}</p>{% endif %}
+{% if author_profile.academic_bio %}<p>{{ author_profile.academic_bio | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% elsif author_profile.short_bio %}<p>{{ author_profile.short_bio }}</p>{% endif %}
+{% if author_profile.orcid or author_profile.scholar %}<div class="author-card-links">{% if author_profile.orcid %}<a href="{{ author_profile.orcid }}" rel="noopener noreferrer">ORCID</a>{% endif %}{% if author_profile.scholar %}<a href="{{ author_profile.scholar }}" rel="noopener noreferrer">Google Scholar</a>{% endif %}</div>{% endif %}
+{% else %}
+{% if author_profile.position %}<p class="author-card-position">{{ author_profile.position }}</p>{% endif %}
+<p>{{ author_profile.short_bio | default: author_profile.public_bio | default: author_profile.bio }}</p>
+{% endif %}
+</div>
+</section>
+{% endif %}
 <div class="article-body"><div class="prose">{{ content }}</div></div>
-{% if page.references %}<section class="article-references"><h2>References</h2><ol>{% for reference in page.references %}<li>{{ reference | markdownify }}</li>{% endfor %}</ol></section>{% endif %}
+{% if page.citation_sources %}
+<section class="article-references apa-references" aria-labelledby="references-heading">
+<h2 id="references-heading">References</h2>
+<p class="citation-style-note">APA 7th edition · References generated from the source records supplied by the author.</p>
+<div id="thp-bibliography" class="csl-bib-body" aria-live="polite"></div>
+<noscript><p>Enable JavaScript to display the automatically formatted reference list.</p></noscript>
+</section>
+<script type="application/json" id="thp-citation-data">{{ page.citation_sources | jsonify }}</script>
+<script src="https://cdn.jsdelivr.net/npm/citeproc@2.4.63/citeproc.js" defer></script>
+<script src="{{ '/citation.js' | relative_url }}" defer></script>
+{% endif %}
+{% if page.references %}<section class="article-references"><h2>Additional references</h2><ol>{% for reference in page.references %}<li>{{ reference | markdownify }}</li>{% endfor %}</ol></section>{% endif %}
+{% if author_profile %}
+<div class="article-more-author"><a href="{{ author_profile.url | relative_url }}">View author profile and other publications →</a></div>
+{% endif %}
 <footer class="article-end"><strong>THE HUMAN POLITY</strong><p>Independent research and analysis</p><a href="{{ '/publications/' | relative_url }}">← Return to publications</a></footer></article>
