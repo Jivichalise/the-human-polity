@@ -80,10 +80,6 @@ content:
         label: Feature on homepage
         type: boolean
         default: false
-      - name: demonstration
-        label: Mark as illustrative sample
-        type: boolean
-        default: false
       - name: hero_image
         label: Cover image
         type: image
