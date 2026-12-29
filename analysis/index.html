@@ -3,119 +3,32 @@ layout: default
 title: Analysis
 permalink: /analysis/
 ---
-
-<section class="thp-analysis">
-  <div class="thp-analysis-eyebrow">THE HUMAN POLITY</div>
-  <h1>Analysis & Commentary</h1>
-  <p class="thp-analysis-intro">
-    Independent perspectives, critical essays and informed commentary
-    on politics, governance, society and international affairs.
-  </p>
-
-  <div class="thp-analysis-rule"></div>
-
-  <h2>Latest analysis</h2>
-
-  {% assign articles = site.posts | where: "section", "analysis" %}
-
-  {% if articles.size > 0 %}
+<section class="listing-shell">
+  <header class="listing-intro">
+    <div class="page-kicker">THE HUMAN POLITY / ANALYSIS</div>
+    <h1 class="page-title">Interpretation beyond<br>the immediate event.</h1>
+    <p class="page-intro">Analytical essays and informed commentary exploring the ideas, institutions and interests behind political developments.</p>
+  </header>
+  <div class="archive-list" style="margin-top:28px">
+    {% assign articles = site.posts %}
+    {% assign analysis_count = 0 %}
     {% for post in articles %}
-      <article class="thp-analysis-item">
-        <div class="thp-analysis-date">
-          {{ post.date | date: "%d %B %Y" }}
-        </div>
-        <h3>
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </h3>
-        {% if post.excerpt %}
-          <p>{{ post.excerpt | strip_html }}</p>
-        {% endif %}
-        <div class="thp-analysis-author">
-          By {{ post.author | default: "The Human Polity" }}
-        </div>
-        <a class="thp-analysis-link" href="{{ post.url | relative_url }}">
-          Read analysis →
-        </a>
-      </article>
+      {% if post.section == 'analysis' or post.type == 'Analytical Essays' or post.type == 'Commentary and Opinion' %}
+        {% assign analysis_count = analysis_count | plus: 1 %}
+        <article class="archive-item">
+          <div class="archive-date">{{ post.date | date: "%d %B %Y" }}</div>
+          <div>
+            <span class="archive-type">{{ post.type | default: "Analysis" }}{% if post.demonstration %} · SAMPLE{% endif %}</span>
+            <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+            {% if post.excerpt %}<p>{{ post.excerpt | strip_html }}</p>{% endif %}
+            <div class="archive-meta"><span>By {{ post.author | default: "The Human Polity" }}</span></div>
+            <a class="archive-read" href="{{ post.url | relative_url }}">READ ANALYSIS <span>↗</span></a>
+          </div>
+        </article>
+      {% endif %}
     {% endfor %}
-  {% else %}
-    <p class="thp-analysis-empty">
-      Our analysis and commentary will appear here soon.
-    </p>
-  {% endif %}
+    {% if analysis_count == 0 %}
+      <div class="empty-publications"><p>Our analysis and commentary will appear here as the editorial programme develops.</p><a class="text-link" href="{{ '/publications/' | relative_url }}">Explore all publication types <span>→</span></a></div>
+    {% endif %}
+  </div>
 </section>
-
-<style>
-.thp-analysis {
-  max-width: 850px;
-  margin: 0 auto;
-}
-.thp-analysis-eyebrow {
-  color: #a08760;
-  font: 12px Arial, sans-serif;
-  letter-spacing: 2px;
-}
-.thp-analysis h1 {
-  color: #172d3d;
-  font-size: 48px;
-  font-weight: normal;
-  line-height: 1.2;
-  margin: 18px 0;
-}
-.thp-analysis-intro {
-  color: #687c83;
-  font-size: 19px;
-  line-height: 1.7;
-  max-width: 650px;
-}
-.thp-analysis-rule {
-  width: 65px;
-  height: 2px;
-  background: #b49a70;
-  margin: 35px 0 50px;
-}
-.thp-analysis h2 {
-  color: #172d3d;
-  font-size: 26px;
-  font-weight: normal;
-  margin-bottom: 30px;
-}
-.thp-analysis-item {
-  border-top: 1px solid #d8d1c3;
-  padding: 28px 0;
-}
-.thp-analysis-date,
-.thp-analysis-author {
-  color: #687c83;
-  font: 12px Arial, sans-serif;
-}
-.thp-analysis-item h3 {
-  font-size: 28px;
-  line-height: 1.3;
-  font-weight: normal;
-  margin: 12px 0;
-}
-.thp-analysis-item h3 a {
-  color: #172d3d;
-  text-decoration: none;
-}
-.thp-analysis-item h3 a:hover {
-  color: #9a8058;
-}
-.thp-analysis-item p {
-  color: #687c83;
-  font-size: 16px;
-  line-height: 1.7;
-}
-.thp-analysis-link {
-  display: inline-block;
-  color: #92764e;
-  font: 13px Arial, sans-serif;
-  text-decoration: none;
-  margin-top: 14px;
-}
-.thp-analysis-empty {
-  color: #687c83;
-  font-size: 17px;
-}
-</style>

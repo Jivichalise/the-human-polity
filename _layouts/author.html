@@ -1,179 +1,34 @@
 ---
 layout: default
 ---
-
-<article class="thp-author">
-
-  <header class="thp-author-header">
-    <div class="thp-author-label">RESEARCHER PROFILE</div>
-    <h1>{{ page.title }}</h1>
-
-    {% if page.position %}
-    <p class="thp-author-position">{{ page.position }}</p>
-    {% endif %}
-
-    {% if page.affiliation %}
-    <p class="thp-author-affiliation">{{ page.affiliation }}</p>
-    {% endif %}
+<article class="page-shell">
+  <header class="listing-intro">
+    <div class="page-kicker">THE HUMAN POLITY / CONTRIBUTOR</div>
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.position %}<p class="page-intro">{{ page.position }}</p>{% endif %}
+    {% if page.affiliation %}<p class="archive-meta">{{ page.affiliation }}</p>{% endif %}
   </header>
-
   {% if page.bio %}
-<section class="thp-author-section">
-  {{ page.bio | markdownify }}
-</section>
-{% endif %}
-
-  
-
-  {% if page.website or page.orcid or page.scholar %}
-  <section class="thp-author-section thp-author-links">
-    <h2>Academic & Professional Links</h2>
-    {% if page.website %}<p><a href="{{ page.website }}">Website</a></p>{% endif %}
-    {% if page.orcid %}<p><a href="{{ page.orcid }}">ORCID</a></p>{% endif %}
-    {% if page.scholar %}<p><a href="{{ page.scholar }}">Google Scholar</a></p>{% endif %}
-  </section>
+    <div class="prose" style="padding-top:32px">{{ page.bio | markdownify }}</div>
   {% endif %}
-{% assign author_posts = site.posts | where: "author", page.title %}
-
-{% if author_posts.size > 0 %}
-<section class="thp-author-section thp-publications">
-  <h2>Selected Publications</h2>
-
-  <div class="thp-publication-list">
-    {% for post in author_posts %}
-    <article class="thp-publication-item">
-
-      <h3>
-        <a href="{{ post.url | relative_url }}">
-          {{ post.title }}
-        </a>
-      </h3>
-
-      <div class="thp-publication-meta">
-        <span>{{ post.date | date: "%d %B %Y" }}</span>
-
-        {% if post.categories.size > 0 %}
-        <span class="thp-publication-divider">·</span>
-<span class="thp-publication-categories">
-  {% for category in post.categories %}
-    <a href="{{ '/categories/' | append: category | downcase | replace: ' ', '-' | append: '/' | relative_url }}">
-      {{ category }}
-    </a>{% unless forloop.last %} / {% endunless %}
-  {% endfor %}
-</span>        {% endif %}
-      </div>
-
-    </article>
-    {% endfor %}
-  </div>
-</section>
-{% endif %}
+  {% if page.website or page.orcid or page.scholar %}
+    <div class="archive-meta" style="margin-top:24px">
+      {% if page.website %}<a href="{{ page.website }}">Website</a>{% endif %}
+      {% if page.orcid %}<a href="{{ page.orcid }}">ORCID</a>{% endif %}
+      {% if page.scholar %}<a href="{{ page.scholar }}">Google Scholar</a>{% endif %}
+    </div>
+  {% endif %}
+  {% assign author_posts = site.posts | where: "author", page.title %}
+  {% if author_posts.size > 0 %}
+    <section class="taxonomy-list">
+      <h2 class="section-heading" style="font-size:28px;color:var(--navy)">Selected publications</h2>
+      {% for post in author_posts %}
+        <article class="taxonomy-card">
+          <span class="archive-type">{{ post.type | default: "Publication" }}</span>
+          <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+          <div class="archive-meta">{{ post.date | date: "%d %B %Y" }}</div>
+        </article>
+      {% endfor %}
+    </section>
+  {% endif %}
 </article>
-
-<style>
-.thp-author {
-  max-width: 850px;
-  margin: 0 auto;
-  color: #172D3D;
-}
-
-.thp-author-header {
-  padding: 25px 0 35px;
-  border-bottom: 1px solid #D8D0C0;
-  margin-bottom: 40px;
-}
-
-.thp-author-label {
-  color: #9A8058;
-  font: 600 11px 'DM Sans', sans-serif;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-}
-
-.thp-author-header h1 {
-  font: normal clamp(36px, 5vw, 52px) Georgia, serif;
-  margin: 0 0 15px;
-}
-
-.thp-author-position {
-  color: #687C83;
-  font: 17px 'DM Sans', sans-serif;
-  margin: 0 0 8px;
-}
-
-.thp-author-affiliation {
-  color: #687C83;
-  font: 14px 'DM Sans', sans-serif;
-}
-
-.thp-author-section {
-  margin: 35px 0;
-  font: 16px/1.9 Georgia, serif;
-  color: #293C47;
-}
-
-.thp-author-section h2 {
-  font: normal 25px Georgia, serif;
-  color: #172D3D;
-  margin-bottom: 18px;
-}
-
-.thp-author-section ul {
-  padding-left: 22px;
-}
-
-.thp-author-links a {
-  color: #8C7047;
-}
-.thp-publications {
-  margin-top: 55px;
-  padding-top: 35px;
-  border-top: 1px solid #D8D0C0;
-}
-
-.thp-publications h2 {
-  font: normal 25px Georgia, serif;
-  color: #172D3D;
-  margin-bottom: 28px;
-}
-
-.thp-publication-list {
-  border-top: 1px solid #D8D0C0;
-}
-
-.thp-publication-item {
-  padding: 24px 0;
-  border-bottom: 1px solid #D8D0C0;
-}
-
-.thp-publication-item h3 {
-  margin: 0 0 12px;
-  font: normal 21px/1.5 Georgia, serif;
-}
-
-.thp-publication-item h3 a {
-  color: #172D3D;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.thp-publication-item h3 a:hover {
-  color: #9A8058;
-}
-
-.thp-publication-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  color: #687C83;
-  font: 11px 'DM Sans', sans-serif;
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-}
-
-.thp-publication-divider {
-  color: #B49A70;
-  font-size: 15px;
-}
-</style>

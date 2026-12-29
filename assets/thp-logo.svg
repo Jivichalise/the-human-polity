@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 190" role="img" aria-labelledby="title">
-<title id="title">The Human Polity</title>
-<g fill="#172D3D">
-  <text x="12" y="64" font-family="Georgia, 'Times New Roman', serif" font-size="39" letter-spacing="12">THE</text>
-  <text x="8" y="145" font-family="Georgia, 'Times New Roman', serif" font-size="104" letter-spacing="-2">HUMAN POLITY</text>
-</g>
-<rect x="10" y="164" width="205" height="4" fill="#B49A70"/>
-<text x="238" y="176" fill="#172D3D" font-family="Arial, Helvetica, sans-serif" font-size="19" letter-spacing="6">INDEPENDENT RESEARCH &amp; ANALYSIS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+<title id="title">The Human Polity emblem</title>
+<circle cx="32" cy="32" r="27.5" fill="none" stroke="#B49A70" stroke-width="1.2"/>
+<circle cx="32" cy="32" r="21" fill="none" stroke="#172D3D" stroke-width=".7" opacity=".55"/>
+<path d="M32 9v46M9 32h46" stroke="#B49A70" stroke-width=".7" opacity=".65"/>
+<path d="M17 18h30M17 46h30" stroke="#172D3D" stroke-width=".7" opacity=".4"/>
+<text x="32" y="37.2" text-anchor="middle" fill="#172D3D" font-family="Georgia, 'Times New Roman', serif" font-size="16" letter-spacing="-1.1">THP</text>
 </svg>
