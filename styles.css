@@ -38,3 +38,46 @@
   .primary-nav>a[aria-current=page]:after{display:none}
   .primary-nav .nav-contact{margin-top:12px;text-align:center;border:1px solid var(--gold)}
 }
+
+
+/* Accessibility and editorial image standards */
+:focus{outline:none}
+:focus-visible{outline:3px solid #8a6d3f;outline-offset:3px;border-radius:2px}
+.skip-link{left:12px;top:8px;transform:translateY(-160%);transition:transform .15s;background:#fffefa;color:#172d3d;border:2px solid #8a6d3f;font-size:14px;font-weight:700}
+.skip-link:focus{transform:translateY(0)}
+.primary-nav a:focus-visible,.menu-toggle:focus-visible,.filter-chip:focus-visible,.publication-search:focus-visible{outline:3px solid #8a6d3f;outline-offset:3px}
+.menu-toggle{color:var(--navy);min-width:44px;min-height:44px}
+.publication-search{color:#172d3d;border-color:#8c8578}
+.publication-search::placeholder{color:#59686d;opacity:1}
+.filter-label,.archive-date,.archive-meta,.article-meta,.article-hero figcaption{color:#53646a}
+.filter-chip{color:#43565e;border-color:#8c8578}
+.filter-chip:hover,.filter-chip.is-active{color:#fffefa;background:#172d3d;border-color:#172d3d}
+.prose{color:#263944}
+.prose a{color:#72552e;text-decoration-thickness:1px}
+.prose a:hover{color:#172d3d}
+.article-hero{margin-top:8px}
+.article-hero img{width:100%;height:auto;max-height:560px;object-fit:cover}
+.article-hero figcaption{font:12px/1.65 var(--sans);margin-top:10px}
+.image-credit{display:inline}
+.image-credit a{color:#72552e;text-decoration:underline;text-underline-offset:2px}
+.article-body .prose{font-size:17px;line-height:1.95}
+.article-body .prose h2{scroll-margin-top:24px}
+.article-body .prose img{width:auto;max-height:620px;object-fit:contain}
+.article-body .prose figure{margin:36px 0}
+.article-body .prose figure img{display:block;margin:0 auto}
+.article-body .prose figure figcaption{font:12px/1.65 var(--sans);color:#53646a;margin-top:10px}
+.search-status{margin:12px 0 0;color:#43565e;font-size:12px;min-height:1.5em}
+@media(max-width:700px){
+ .article-shell{width:calc(100% - 36px)}
+ .article-body{max-width:100%}
+ .article-body .prose{font-size:16px;line-height:1.9}
+ .article-body .prose h2{font-size:24px;margin-top:34px}
+ .article-body .prose h3{font-size:19px;margin-top:27px}
+ .article-hero{margin-left:-2px;margin-right:-2px}
+ .article-hero img{max-height:340px}
+ .article-hero figcaption,.article-body .prose figure figcaption{font-size:11px}
+}
+@media(forced-colors:active){
+ .filter-chip.is-active{border:2px solid ButtonText}
+ .skip-link:focus{outline:2px solid Highlight}
+}

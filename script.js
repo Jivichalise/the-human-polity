@@ -6,6 +6,7 @@
       nav.classList.remove('is-open');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Open navigation');
+      toggle.setAttribute('aria-expanded', 'false');
     };
     toggle.addEventListener('click', () => {
       const open = nav.classList.toggle('is-open');
@@ -13,7 +14,7 @@
       toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     });
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('is-open')) { closeMenu(); toggle.focus(); } });
     document.addEventListener('click', event => {
       if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
     });
@@ -35,8 +36,11 @@
           haystack.includes(term);
         card.hidden = !visible;
       });
+      const visibleCount = cards.filter(card => !card.hidden).length;
       const empty = document.querySelector('[data-filter-empty]');
-      if (empty) empty.hidden = cards.some(card => !card.hidden);
+      if (empty) empty.hidden = visibleCount !== 0;
+      const status = document.querySelector('[data-search-status]');
+      if (status) status.textContent = visibleCount === 0 ? 'No publications found.' : `${visibleCount} publication${visibleCount === 1 ? '' : 's'} shown.`;
     };
     filters.forEach(button => button.addEventListener('click', () => {
       const group = button.dataset.filterGroup;

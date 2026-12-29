@@ -88,14 +88,25 @@ content:
         options:
           media: publication-images
       - name: hero_alt
-        label: Image description
+        label: Image description (alt text)
         type: string
+        description: Describe the visible subject and relevant context, not the article title. Required whenever a cover image is used.
       - name: hero_caption
         label: Image caption
         type: text
+        description: Explain the photograph's relevant context; do not repeat the alt text.
       - name: hero_credit
-        label: Image credit
+        label: Image creator or rights holder
         type: string
+        description: Enter only the verified photographer, agency or rights holder.
+      - name: hero_credit_url
+        label: Image source or licence URL
+        type: string
+        description: Link to the original source or licence record; verify it before publication.
+      - name: hero_license
+        label: Image licence
+        type: string
+        description: State the verified licence or permission basis (for example, CC BY 4.0 or permission granted).
       - name: references
         label: References and bibliography
         type: string
