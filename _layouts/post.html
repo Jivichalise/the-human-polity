@@ -39,8 +39,8 @@ layout: default
 <div id="thp-bibliography" class="csl-bib-body" aria-live="polite"></div>
 <noscript><p>Enable JavaScript to display the automatically formatted reference list.</p></noscript>
 </section>
-<script type="application/json" id="thp-citation-data">{{ page.citation_sources | jsonify }}</script>
-<script src="https://cdn.jsdelivr.net/npm/citeproc@2.4.63/citeproc.js" defer></script>
+<script type="application/json" id="thp-citation-data" data-style="{{ '/assets/csl/apa.csl' | relative_url }}" data-locale="{{ '/assets/csl/locales-en-US.xml' | relative_url }}">{{ page.citation_sources | jsonify }}</script>
+<script src="{{ '/assets/js/citeproc.js' | relative_url }}" defer></script>
 <script src="{{ '/citation.js' | relative_url }}" defer></script>
 {% endif %}
 {% if page.references %}<section class="article-references"><h2>Additional references</h2><ol>{% for reference in page.references %}<li>{{ reference | markdownify }}</li>{% endfor %}</ol></section>{% endif %}

@@ -48,8 +48,8 @@
 
     try {
       const [styleResponse, localeResponse] = await Promise.all([
-        fetch('https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl'),
-        fetch('https://raw.githubusercontent.com/citation-style-language/locales/master/locales-en-US.xml')
+        fetch(dataNode.dataset.style),
+        fetch(dataNode.dataset.locale)
       ]);
       if (!styleResponse.ok || !localeResponse.ok) throw new Error('Citation style files unavailable');
       const [style, locale] = await Promise.all([styleResponse.text(), localeResponse.text()]);
